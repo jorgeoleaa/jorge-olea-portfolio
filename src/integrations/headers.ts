@@ -12,9 +12,10 @@ export function inlineHashes(html: string, tag: 'script' | 'style'): string[] {
 
 /**
  * Writes the `_headers` file of Cloudflare Pages after each build. The hashes allow the inline code
- * of this build and nothing else, so the policy never needs 'unsafe-inline'.
+ * of this build and nothing else, so the policy never needs 'unsafe-inline'. With the origin of the
+ * contact API, the policy also allows it and Turnstile.
  */
-export function cloudflareHeaders(): AstroIntegration {
+export function cloudflareHeaders(contactApi?: string): AstroIntegration {
   return {
     name: 'cloudflare-headers',
     hooks: {
@@ -28,13 +29,15 @@ export function cloudflareHeaders(): AstroIntegration {
         const hashes = (tag: 'script' | 'style') =>
           [...new Set(pages.flatMap((html) => inlineHashes(html, tag)))].sort().join(' ');
 
+        const turnstile = contactApi ? ['https://challenges.cloudflare.com'] : [];
         const csp = [
           "default-src 'none'",
-          `script-src 'self' ${hashes('script')}`,
+          ["script-src 'self'", ...turnstile, hashes('script')].join(' '),
           `style-src 'self' ${hashes('style')}`,
           "img-src 'self' data:",
           "font-src 'self'",
-          "connect-src 'self'",
+          ["connect-src 'self'", ...(contactApi ? [contactApi] : [])].join(' '),
+          ...turnstile.map((origin) => `frame-src ${origin}`),
           "form-action 'self'",
           "base-uri 'none'",
           "frame-ancestors 'none'",

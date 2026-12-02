@@ -1,4 +1,4 @@
-// Plain TypeScript without dependencies: the browser uses it now and the server will reuse it.
+// Same rules as ContactValidator in portfolio-contact-api. Both test them with contact-cases.json.
 
 export const reasons = ['job', 'project', 'other'] as const;
 export const contactFields = ['name', 'email', 'reason', 'message'] as const;

@@ -53,21 +53,28 @@ Jobs follow the same pattern in `src/content/experience/<slug>/`. Education, cer
 
 ## Contact form
 
-The form does not send messages yet. `PUBLIC_CONTACT_MODE` controls it:
+`PUBLIC_CONTACT_MODE` controls it:
 
 | Value  | Behaviour                                      | Default in  |
 | ------ | ---------------------------------------------- | ----------- |
 | `off`  | No form, only links                            | Builds      |
 | `mock` | Full form with a simulated response and notice | Development |
+| `api`  | Sends to `portfolio-contact-api`               |             |
 
 In `mock` mode, emails starting with `error@` or `limit@` show the failure states.
 
-To send messages for real:
+The `api` mode needs two more variables. Without them, the build fails:
 
-1. Add an adapter in `src/lib/contact/adapters/` that implements `SubmitContact` and posts JSON to `/api/contact`.
-2. Add an `api` mode in `src/lib/contact/submit.ts` and use the adapter in `ContactForm.astro`.
-3. Create `functions/api/contact.ts` (Cloudflare Pages Functions), reusing `validateContact` and discarding messages that fill in `website`.
-4. Replace the demo notice and success texts in `src/i18n/ui.ts`, and publish a privacy page.
+| Variable                    | Description                                                          |
+| --------------------------- | -------------------------------------------------------------------- |
+| `PUBLIC_CONTACT_API_URL`    | Origin of the API, without path or trailing slash                    |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Site key of the Turnstile widget. The API has the secret of the pair |
+
+The build adds the API and Turnstile to the security policy. The browser calls them only when the visitor starts to use the form, which also wakes up the API if its host was asleep.
+
+The field rules are the same in both projects. `tests/contact-cases.json` is an exact copy of the file in the API and checks them.
+
+To try everything locally, start the API with its `dev` profile, copy `.env.example` to `.env`, set `PUBLIC_CONTACT_MODE=api` and run `npm run dev`. The email appears in the log of the API.
 
 ## Deployment on Cloudflare Pages
 
@@ -81,5 +88,7 @@ The project is connected through the GitHub integration, not direct upload.
 | Node version      | From `.nvmrc`   |
 
 Set `PUBLIC_SITE_URL` in the production environment to the final URL, without trailing slash. It is used for canonical and `hreflang` links. Previews fall back to `CF_PAGES_URL`.
+
+To open the contact form, set `PUBLIC_CONTACT_MODE=api` and its two variables in the production environment. In the API, `ALLOWED_ORIGINS` must be the origin of this site and `TURNSTILE_HOSTNAMES` its hostname. Publish a privacy page first.
 
 The site is marked `noindex` until `indexable` is set to `true` in `src/config/site.ts`.

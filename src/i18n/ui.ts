@@ -52,7 +52,7 @@ interface UiStrings {
     github: string;
     form: {
       title: string;
-      demo: string;
+      demo: { notice: string; success: { title: string; text: string } };
       allRequired: string;
       name: string;
       email: string;
@@ -61,8 +61,7 @@ interface UiStrings {
       reasons: Record<(typeof reasons)[number], string>;
       message: string;
       messageHint: string;
-      successTitle: string;
-      successText: string;
+      success: { title: string; text: string };
       messages: ContactMessages;
     };
   };
@@ -147,7 +146,13 @@ export const ui: Record<Locale, UiStrings> = {
       github: 'Ver GitHub',
       form: {
         title: 'Envíame un mensaje',
-        demo: 'Formulario de demostración: todavía no envía nada.',
+        demo: {
+          notice: 'Formulario de demostración: no envía nada.',
+          success: {
+            title: 'Demostración completada',
+            text: 'Los datos son correctos, pero el mensaje no se ha enviado.',
+          },
+        },
         allRequired: 'Todos los campos son obligatorios.',
         name: 'Nombre',
         email: 'Email',
@@ -156,8 +161,10 @@ export const ui: Record<Locale, UiStrings> = {
         reasons: { job: 'Oferta de trabajo', project: 'Proyecto', other: 'Otro' },
         message: 'Mensaje',
         messageHint: 'Entre 20 y 2000 caracteres.',
-        successTitle: 'Demostración completada',
-        successText: 'Los datos son correctos, pero el mensaje no se ha enviado.',
+        success: {
+          title: 'Mensaje enviado',
+          text: 'Gracias por escribirme. Te responderé por email.',
+        },
         messages: {
           errors: {
             required: 'Completa este campo.',
@@ -167,6 +174,8 @@ export const ui: Record<Locale, UiStrings> = {
           },
           failures: {
             validation: 'Revisa los datos e inténtalo de nuevo.',
+            verification:
+              'No se ha podido comprobar que eres una persona. Inténtalo de nuevo o escríbeme por LinkedIn.',
             rate_limit: 'Has enviado varios mensajes seguidos. Espera unos minutos.',
             unavailable: 'No se ha podido enviar. Lo que has escrito sigue aquí.',
           },
@@ -250,7 +259,13 @@ export const ui: Record<Locale, UiStrings> = {
       github: 'See GitHub',
       form: {
         title: 'Send me a message',
-        demo: 'Demo form: it does not send anything yet.',
+        demo: {
+          notice: 'Demo form: it does not send anything.',
+          success: {
+            title: 'Demo completed',
+            text: 'The data is correct, but the message has not been sent.',
+          },
+        },
         allRequired: 'All fields are required.',
         name: 'Name',
         email: 'Email',
@@ -259,8 +274,10 @@ export const ui: Record<Locale, UiStrings> = {
         reasons: { job: 'Job offer', project: 'Project', other: 'Other' },
         message: 'Message',
         messageHint: 'Between 20 and 2000 characters.',
-        successTitle: 'Demo completed',
-        successText: 'The data is correct, but the message has not been sent.',
+        success: {
+          title: 'Message sent',
+          text: 'Thank you for writing. I will reply by email.',
+        },
         messages: {
           errors: {
             required: 'Fill in this field.',
@@ -270,6 +287,8 @@ export const ui: Record<Locale, UiStrings> = {
           },
           failures: {
             validation: 'Check the data and try again.',
+            verification:
+              'It could not be verified that you are a person. Try again or write to me on LinkedIn.',
             rate_limit: 'You have sent several messages in a row. Wait a few minutes.',
             unavailable: 'It could not be sent. What you wrote is still here.',
           },

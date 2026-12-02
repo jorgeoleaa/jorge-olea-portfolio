@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { limits, validateContact, type ContactData } from '../src/lib/contact/schema';
-import { resolveContactMode } from '../src/lib/contact/submit';
+import { resolveContactApi, resolveContactMode } from '../src/lib/contact/submit';
+import cases from './contact-cases.json';
 
 const valid: ContactData = {
   name: 'Ada',
@@ -41,6 +42,39 @@ describe('validateContact', () => {
   });
 });
 
+/** Values in the shared file are texts or `{ repeat: n }`, which means n letters. */
+const expand = (value: string | { repeat: number }) =>
+  typeof value === 'string' ? value : 'a'.repeat(value.repeat);
+
+describe('rules shared with the API', () => {
+  it.each(cases)('$case', ({ change, errors }) => {
+    const changes = Object.entries(change).map(([field, value]) => [field, expand(value)]);
+    expect(validateContact({ ...valid, ...Object.fromEntries(changes) })).toEqual(errors);
+  });
+});
+
+describe('resolveContactApi', () => {
+  it.each(['https://api.example.com', 'http://localhost:8080'])('accepts %s', (url) => {
+    expect(resolveContactApi(url, 'key')).toEqual({ origin: url, turnstileSiteKey: 'key' });
+  });
+
+  it.each([
+    undefined,
+    '',
+    'http://api.example.com',
+    'https://api.example.com/',
+    'https://api.example.com/api/contact',
+  ])('rejects the URL %s', (url) => {
+    expect(() => resolveContactApi(url, 'key')).toThrow('PUBLIC_CONTACT_API_URL');
+  });
+
+  it('requires the Turnstile key', () => {
+    expect(() => resolveContactApi('https://api.example.com', '')).toThrow(
+      'PUBLIC_TURNSTILE_SITE_KEY',
+    );
+  });
+});
+
 describe('resolveContactMode', () => {
   it('hides the form in production and simulates it in development by default', () => {
     expect(resolveContactMode(undefined, false)).toBe('off');
@@ -51,6 +85,7 @@ describe('resolveContactMode', () => {
   it('respects the variable and rejects unknown values', () => {
     expect(resolveContactMode('mock', false)).toBe('mock');
     expect(resolveContactMode('off', true)).toBe('off');
-    expect(() => resolveContactMode('api', false)).toThrow('PUBLIC_CONTACT_MODE');
+    expect(resolveContactMode('api', false)).toBe('api');
+    expect(() => resolveContactMode('smtp', false)).toThrow('PUBLIC_CONTACT_MODE');
   });
 });

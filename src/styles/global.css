@@ -2,10 +2,11 @@
 
 /*
  * Design tokens. Each colour holds its light and dark value; `color-scheme` decides which applies.
+ * It is light unless the device asks for dark, so a device without a preference gets light.
  * Text tokens meet WCAG AA (4.5:1) on --bg and --surface. --field is only for control borders (3:1).
  */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --bg: light-dark(#f7f9fb, #0d1420);
   --surface: light-dark(#ffffff, #152032);
@@ -19,6 +20,12 @@
   --on-accent: light-dark(#ffffff, #0d1420);
   --error: light-dark(#b3261e, #ff8a80);
   --ok: light-dark(#1b6e45, #6fcf97);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
 }
 
 /* Set by the theme selector. Without it, the system preference applies. */

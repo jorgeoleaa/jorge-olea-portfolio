@@ -5,7 +5,12 @@ import type { ContactResult, SubmitContact } from '../src/lib/contact/submit';
 
 const messages: ContactMessages = {
   errors: { required: 'Required', email: 'Bad email', tooShort: 'Short', tooLong: 'Long' },
-  failures: { validation: 'Invalid', rate_limit: 'Too many', unavailable: 'Unavailable' },
+  failures: {
+    validation: 'Invalid',
+    verification: 'Not verified',
+    rate_limit: 'Too many',
+    unavailable: 'Unavailable',
+  },
   submit: 'Send',
   sending: 'Sending',
 };

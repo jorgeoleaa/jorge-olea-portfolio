@@ -6,3 +6,5 @@ test-results/
 .claude/
 package-lock.json
 PLAN.md
+# Exact copy of the one in portfolio-contact-api
+tests/contact-cases.json

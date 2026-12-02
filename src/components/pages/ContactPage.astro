@@ -36,7 +36,7 @@ const mode = resolveContactMode(import.meta.env.PUBLIC_CONTACT_MODE, import.meta
 
   {mode !== 'off' && (
     <Section id="form" title={t.contact.form.title}>
-      <ContactForm locale={locale} />
+      <ContactForm locale={locale} mode={mode} />
     </Section>
   )}
 </BaseLayout>

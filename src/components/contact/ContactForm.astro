@@ -3,14 +3,18 @@ import { site } from '../../config/site';
 import type { Locale } from '../../i18n/routes';
 import { ui } from '../../i18n/ui';
 import { reasons } from '../../lib/contact/schema';
+import type { ContactMode } from '../../lib/contact/submit';
 import Button from '../ui/Button.astro';
 import Field from '../ui/Field.astro';
 
 interface Props {
   locale: Locale;
+  mode: Exclude<ContactMode, 'off'>;
 }
 
-const t = ui[Astro.props.locale].contact;
+const { locale, mode } = Astro.props;
+const t = ui[locale].contact;
+const success = mode === 'api' ? t.form.success : t.form.demo.success;
 const options = [
   { value: '', label: t.form.chooseReason },
   ...reasons.map((value) => ({ value, label: t.form.reasons[value] })),
@@ -24,7 +28,9 @@ const options = [
   data-needs-js
   data-messages={JSON.stringify(t.form.messages)}
 >
-  <p class="mb-6 rounded border border-accent px-4 py-3">{t.form.demo}</p>
+  {mode === 'mock' && (
+    <p class="mb-6 rounded border border-accent px-4 py-3">{t.form.demo.notice}</p>
+  )}
 
   <form method="post" class="flex flex-col gap-6">
     <p class="text-sm text-muted">{t.form.allRequired}</p>
@@ -53,6 +59,9 @@ const options = [
       </a>
     </div>
 
+    {/* Turnstile only shows something here when it needs the visitor to act. */}
+    {mode === 'api' && <div class="empty:hidden" data-turnstile />}
+
     <div>
       <Button type="submit">{t.form.messages.submit}</Button>
     </div>
@@ -60,15 +69,42 @@ const options = [
   </form>
 
   <div class="rounded border-2 border-ok px-4 py-4" tabindex="-1" data-form-success hidden>
-    <p class="font-semibold">{t.form.successTitle}</p>
-    <p>{t.form.successText}</p>
+    <p class="font-semibold">{success.title}</p>
+    <p>{success.text}</p>
   </div>
 </div>
 
 <script>
+  import { createApiSubmit, wakeUp } from '../../lib/contact/adapters/api';
   import { submitMock } from '../../lib/contact/adapters/mock';
   import { setupContactForm } from '../../lib/contact/form';
+  import { resolveContactApi, type SubmitContact } from '../../lib/contact/submit';
+  import { createTurnstile } from '../../lib/contact/turnstile';
+
+  function connectApi(root: HTMLElement): SubmitContact {
+    const { origin, turnstileSiteKey } = resolveContactApi(
+      import.meta.env.PUBLIC_CONTACT_API_URL,
+      import.meta.env.PUBLIC_TURNSTILE_SITE_KEY,
+    );
+    const container = root.querySelector<HTMLElement>('[data-turnstile]');
+    if (!container) throw new Error('Contact form: missing [data-turnstile]');
+    const turnstile = createTurnstile(container, turnstileSiteKey);
+
+    // Nothing reaches Cloudflare or the API until the visitor starts to use the form.
+    root.addEventListener(
+      'focusin',
+      () => {
+        turnstile.preload();
+        wakeUp(origin);
+      },
+      { once: true },
+    );
+    return createApiSubmit(origin, turnstile.getToken);
+  }
 
   const root = document.querySelector<HTMLElement>('[data-contact-form]');
-  if (root) setupContactForm(root, JSON.parse(root.dataset['messages'] ?? '{}'), submitMock);
+  if (root) {
+    const submit = import.meta.env.PUBLIC_CONTACT_MODE === 'api' ? connectApi(root) : submitMock;
+    setupContactForm(root, JSON.parse(root.dataset['messages'] ?? '{}'), submit);
+  }
 </script>
