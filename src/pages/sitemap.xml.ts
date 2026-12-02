@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { locales, projectPaths, routes, type Paths } from '../i18n/routes';
+import { locales, privacyPaths, projectPaths, routes, type Paths } from '../i18n/routes';
 import { getProjects } from '../lib/content';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -7,6 +7,7 @@ export const GET: APIRoute = async ({ site }) => {
   const projects = await getProjects('es');
   const pages: Paths[] = [
     ...Object.values(routes),
+    privacyPaths,
     ...projects.map(({ entry }) => projectPaths(entry.id)),
   ];
 

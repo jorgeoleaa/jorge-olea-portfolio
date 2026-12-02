@@ -1,6 +1,6 @@
 ---
 import { site } from '../../config/site';
-import type { Locale } from '../../i18n/routes';
+import { privacyPaths, type Locale } from '../../i18n/routes';
 import { ui } from '../../i18n/ui';
 import { reasons } from '../../lib/contact/schema';
 import type { ContactMode } from '../../lib/contact/submit';
@@ -58,6 +58,13 @@ const options = [
         {t.linkedin}
       </a>
     </div>
+
+    <p class="text-sm text-muted">
+      {t.form.privacy.text}{' '}
+      <a class="text-accent underline underline-offset-4" href={privacyPaths[locale]}>
+        {t.form.privacy.link}
+      </a>
+    </p>
 
     {/* Turnstile only shows something here when it needs the visitor to act. */}
     {mode === 'api' && <div class="empty:hidden" data-turnstile />}

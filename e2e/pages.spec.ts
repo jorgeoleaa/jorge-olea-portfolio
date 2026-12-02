@@ -10,7 +10,7 @@ test('every page is accessible, fits the screen and respects the security policy
   test.slow();
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url = '']) => url);
-  expect(urls.length).toBeGreaterThanOrEqual(12);
+  expect(urls.length).toBeGreaterThanOrEqual(14);
 
   const problems: string[] = [];
   page.on('console', (message) => {

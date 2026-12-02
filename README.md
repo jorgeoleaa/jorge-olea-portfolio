@@ -89,6 +89,6 @@ The project is connected through the GitHub integration, not direct upload.
 
 Set `PUBLIC_SITE_URL` in the production environment to the final URL, without trailing slash. It is used for canonical and `hreflang` links. Previews fall back to `CF_PAGES_URL`.
 
-To open the contact form, set `PUBLIC_CONTACT_MODE=api` and its two variables in the production environment. In the API, `ALLOWED_ORIGINS` must be the origin of this site and `TURNSTILE_HOSTNAMES` its hostname. Publish a privacy page first.
+To open the contact form, set `PUBLIC_CONTACT_MODE=api` and its two variables in the production environment. In the API, `ALLOWED_ORIGINS` must be the origin of this site and `TURNSTILE_HOSTNAMES` its hostname. Keep the privacy page true: review `src/content/privacy/` when a provider or a period changes, and its date in `src/i18n/ui.ts`.
 
 The site is marked `noindex` until `indexable` is set to `true` in `src/config/site.ts`.

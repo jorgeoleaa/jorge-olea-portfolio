@@ -48,6 +48,10 @@ test('sends the message to the API, with a new token in each attempt', async ({ 
 
   await page.goto('/en/contact/');
   await expect(page.getByText('Demo form')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute(
+    'href',
+    '/en/privacy/',
+  );
 
   await fillAndSend(page);
   await expect(page.getByRole('alert')).toContainText('It could not be sent');

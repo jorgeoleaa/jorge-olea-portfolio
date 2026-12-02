@@ -61,10 +61,12 @@ interface UiStrings {
       reasons: Record<(typeof reasons)[number], string>;
       message: string;
       messageHint: string;
+      privacy: { text: string; link: string };
       success: { title: string; text: string };
       messages: ContactMessages;
     };
   };
+  privacy: { title: string; intro: string; updated: string };
   diagram: {
     description: string;
     caption: string;
@@ -161,6 +163,10 @@ export const ui: Record<Locale, UiStrings> = {
         reasons: { job: 'Oferta de trabajo', project: 'Proyecto', other: 'Otro' },
         message: 'Mensaje',
         messageHint: 'Entre 20 y 2000 caracteres.',
+        privacy: {
+          text: 'Usaré estos datos solo para responderte y evitar abusos.',
+          link: 'Política de privacidad',
+        },
         success: {
           title: 'Mensaje enviado',
           text: 'Gracias por escribirme. Te responderé por email.',
@@ -183,6 +189,11 @@ export const ui: Record<Locale, UiStrings> = {
           sending: 'Enviando…',
         },
       },
+    },
+    privacy: {
+      title: 'Privacidad',
+      intro: 'Qué datos recoge esta web, para qué se usan y cómo puedes controlarlos.',
+      updated: 'Última actualización: 3 de diciembre de 2026.',
     },
     diagram: {
       description:
@@ -274,6 +285,10 @@ export const ui: Record<Locale, UiStrings> = {
         reasons: { job: 'Job offer', project: 'Project', other: 'Other' },
         message: 'Message',
         messageHint: 'Between 20 and 2000 characters.',
+        privacy: {
+          text: 'I will only use this data to reply to you and prevent abuse.',
+          link: 'Privacy policy',
+        },
         success: {
           title: 'Message sent',
           text: 'Thank you for writing. I will reply by email.',
@@ -296,6 +311,11 @@ export const ui: Record<Locale, UiStrings> = {
           sending: 'Sending…',
         },
       },
+    },
+    privacy: {
+      title: 'Privacy',
+      intro: 'What data this website collects, what it is used for and how you can control it.',
+      updated: 'Last updated: 3 December 2026.',
     },
     diagram: {
       description:

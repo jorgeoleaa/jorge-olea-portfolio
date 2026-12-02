@@ -1,6 +1,6 @@
 ---
 import { site } from '../../config/site';
-import type { Locale } from '../../i18n/routes';
+import { privacyPaths, type Locale } from '../../i18n/routes';
 import { ui } from '../../i18n/ui';
 
 interface Props {
@@ -14,7 +14,13 @@ const year = new Date().getFullYear();
 <footer class="border-t border-line">
   <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-muted">
     <p>
-      © {year} {site.name}
+      © {year} {site.name} ·{' '}
+      <a
+        class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-text"
+        href={privacyPaths[locale]}
+      >
+        {ui[locale].privacy.title}
+      </a>
     </p>
     <nav aria-label={ui[locale].profilesLabel}>
       <ul class="flex gap-6">

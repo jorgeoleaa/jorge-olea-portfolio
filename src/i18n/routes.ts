@@ -17,6 +17,9 @@ export const routes = {
 
 export type RouteKey = keyof typeof routes;
 
+/** Linked from the footer and the contact form, not from the menu. */
+export const privacyPaths: Paths = { es: '/privacidad/', en: '/en/privacy/' };
+
 export function projectPaths(slug: string): Paths {
   return { es: `${routes.projects.es}${slug}/`, en: `${routes.projects.en}${slug}/` };
 }
