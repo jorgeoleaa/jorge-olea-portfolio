@@ -1,0 +1,90 @@
+---
+import { Font } from 'astro:assets';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
+import { site } from '../config/site';
+import { locales, type Locale, type Paths, type RouteKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  /** This page in every language. */
+  paths: Paths;
+  /** Menu entry to highlight. */
+  current?: RouteKey;
+  /** Leave out on the home page, which uses the job title. */
+  title?: string;
+  description: string;
+  noindex?: boolean;
+  /** Social image, 1200 × 630. */
+  image?: { src: string; alt: string } | undefined;
+}
+
+const { locale, paths, current, title, description, noindex = false } = Astro.props;
+const t = ui[locale];
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${t.jobTitle}`;
+const image = Astro.props.image ?? {
+  src: `/og/${locale}.png`,
+  alt: `${site.name}. ${t.hero.headline}`,
+};
+const absolute = (path: string) => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {(noindex || !site.indexable) && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* Pages that are never indexed, like the 404, have no address of their own. */}
+    {!noindex && (
+      <>
+        <link rel="canonical" href={absolute(paths[locale])} />
+        {locales.map((l) => (
+          <link rel="alternate" hreflang={l} href={absolute(paths[l])} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={absolute(paths.es)} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={absolute(paths[locale])} />
+        <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+        <meta property="og:image" content={absolute(image.src)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={image.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+    <Font cssVariable="--font-plex-sans" preload />
+    <Font cssVariable="--font-plex-mono" />
+    {/* Runs before the first paint so the saved theme never flashes. */}
+    <script is:inline>
+      document.documentElement.dataset.js = '';
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        // Storage can be blocked. The system theme applies.
+      }
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+      href="#content"
+    >
+      {t.skipToContent}
+    </a>
+    <Header locale={locale} paths={paths} current={current} />
+    <main id="content" class="grow">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

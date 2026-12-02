@@ -1,0 +1,14 @@
+status: live
+type: client
+featured: true
+order: 2
+stack: [React, TypeScript, React Router, Tailwind CSS, Vite, Vitest]
+repos:
+  - label: { es: Código, en: Code }
+    url: https://github.com/jorgeoleaa/clinicamartasampil-spa
+demoUrl: https://clinicamartasampil.com
+cover:
+  src: ./cover.jpg
+  alt:
+    es: Portada de la web de la clínica, con el menú, el nombre y los botones para pedir cita y conocer más.
+    en: Home page of the clinic website, with the menu, the name and buttons to book an appointment and learn more.

@@ -1,0 +1,71 @@
+---
+import { site } from '../../config/site';
+import { routes, type Locale } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getExperience, getProjects } from '../../lib/content';
+import PersonData from '../PersonData.astro';
+import JobItem from '../experience/JobItem.astro';
+import ProjectItem from '../projects/ProjectItem.astro';
+import SystemDiagram from '../SystemDiagram.astro';
+import Button from '../ui/Button.astro';
+import Section from '../ui/Section.astro';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const featured = (await getProjects(locale)).filter(({ entry }) => entry.data.featured);
+const jobs = await getExperience(locale);
+const skills = ['Java', 'SQL', 'REST', 'Angular', 'TypeScript'];
+const moreLink =
+  'inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-hover';
+---
+
+<BaseLayout locale={locale} paths={routes.home} current="home" description={t.description}>
+  <PersonData locale={locale} />
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 md:py-20 lg:grid-cols-[3fr_2fr] lg:gap-16">
+    <div>
+      <h1 class="text-4xl md:text-6xl">{site.name}</h1>
+      <p class="mt-5 max-w-xl text-xl leading-snug text-pretty md:text-2xl">{t.hero.headline}</p>
+      <p class="mt-4 max-w-xl text-muted">{t.hero.summary}</p>
+      <ul class="mt-6 flex flex-wrap gap-2" aria-label={t.hero.skillsLabel}>
+        {skills.map((skill) => (
+          <li>
+            <Tag>{skill}</Tag>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Button href={routes.projects[locale]}>{t.hero.projects}</Button>
+        <Button href={routes.contact[locale]} variant="secondary">
+          {t.hero.contact}
+        </Button>
+      </div>
+    </div>
+    <SystemDiagram locale={locale} />
+  </div>
+
+  <Section id="projects" title={t.projects.featured}>
+    {featured.map((project) => (
+      <ProjectItem locale={locale} project={project} />
+    ))}
+    <a href={routes.projects[locale]} class={moreLink}>
+      {t.projects.all}
+    </a>
+  </Section>
+
+  <Section id="experience" title={t.about.experience}>
+    <ol>
+      {jobs.map((job) => (
+        <JobItem locale={locale} job={job} />
+      ))}
+    </ol>
+    <a href={routes.about[locale]} class={moreLink}>
+      {t.about.more}
+    </a>
+  </Section>
+</BaseLayout>

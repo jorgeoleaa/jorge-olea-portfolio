@@ -1,0 +1,31 @@
+---
+import { routes, type Locale } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects } from '../../lib/content';
+import ProjectItem from '../projects/ProjectItem.astro';
+import PageHeader from '../ui/PageHeader.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const projects = await getProjects(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  paths={routes.projects}
+  current="projects"
+  title={t.nav.pages.projects}
+  description={t.projects.intro}
+>
+  <PageHeader title={t.nav.pages.projects} intro={t.projects.intro} />
+  <div class="mx-auto max-w-6xl px-5 py-12">
+    {projects.map((project) => (
+      <ProjectItem locale={locale} project={project} heading="h2" />
+    ))}
+  </div>
+</BaseLayout>

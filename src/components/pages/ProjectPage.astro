@@ -1,0 +1,124 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { formatPeriod } from '../../i18n/dates';
+import { projectPaths, routes, type Locale } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Project } from '../../lib/content';
+import Button from '../ui/Button.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const { data } = project.entry;
+const text = project.text.data;
+const t = ui[locale].projects;
+const { Content } = await render(project.text);
+const pictures = [...(data.cover ? [data.cover] : []), ...data.gallery];
+const image = data.cover && {
+  src: (
+    await getImage({
+      src: data.cover.src,
+      width: 1200,
+      height: 630,
+      fit: 'cover',
+      position: 'top',
+      format: 'jpg',
+    })
+  ).src,
+  alt: data.cover.alt[locale],
+};
+const linkClass =
+  'inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-hover';
+---
+
+<BaseLayout
+  locale={locale}
+  paths={projectPaths(project.entry.id)}
+  current="projects"
+  title={text.title}
+  description={text.summary}
+  image={image}
+>
+  <PageHeader title={text.title} intro={text.summary}>
+    {data.demoUrl && (
+      <div class="mt-6">
+        <Button href={data.demoUrl}>{t.demo}</Button>
+      </div>
+    )}
+  </PageHeader>
+
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-8 lg:grid-cols-[1fr_2fr]">
+    <aside aria-label={t.details}>
+      <dl class="space-y-5 border-t border-line pt-6">
+        <div>
+          <dt class="text-sm text-muted">{t.role}</dt>
+          <dd>{text.role}</dd>
+        </div>
+        <div>
+          <dt class="text-sm text-muted">{t.statusLabel}</dt>
+          <dd>
+            {t.type[data.type]} · {t.status[data.status]}
+          </dd>
+        </div>
+        {data.startDate && (
+          <div>
+            <dt class="text-sm text-muted">{t.period}</dt>
+            <dd>{formatPeriod(data.startDate, data.endDate, locale)}</dd>
+          </div>
+        )}
+        <div>
+          <dt class="mb-2 text-sm text-muted">{t.stack}</dt>
+          <dd class="flex flex-wrap gap-2">
+            {data.stack.map((name) => (
+              <Tag>{name}</Tag>
+            ))}
+          </dd>
+        </div>
+        {data.repos.length > 0 && (
+          <div>
+            <dt class="text-sm text-muted">{t.code}</dt>
+            {data.repos.map(({ label, url }) => (
+              <dd>
+                <a href={url} class={linkClass}>
+                  {label[locale]}
+                </a>
+              </dd>
+            ))}
+          </div>
+        )}
+      </dl>
+    </aside>
+
+    <div class="min-w-0">
+      {pictures.map(({ src, alt }, index) => (
+        <Image
+          src={src}
+          alt={alt[locale]}
+          widths={[400, 800, 1200]}
+          sizes="(min-width: 64rem) 700px, 100vw"
+          loading={index === 0 ? 'eager' : 'lazy'}
+          class="mb-10 h-auto w-full rounded border border-line"
+        />
+      ))}
+      <div class="prose">
+        <h2>{t.highlights}</h2>
+        <ul>
+          {text.highlights.map((highlight) => (
+            <li>{highlight}</li>
+          ))}
+        </ul>
+        <Content />
+      </div>
+      <a href={routes.projects[locale]} class:list={[linkClass, 'mt-10']}>
+        {t.all}
+      </a>
+    </div>
+  </div>
+</BaseLayout>

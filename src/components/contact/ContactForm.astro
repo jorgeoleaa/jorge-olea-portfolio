@@ -1,0 +1,74 @@
+---
+import { site } from '../../config/site';
+import type { Locale } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import { reasons } from '../../lib/contact/schema';
+import Button from '../ui/Button.astro';
+import Field from '../ui/Field.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = ui[Astro.props.locale].contact;
+const options = [
+  { value: '', label: t.form.chooseReason },
+  ...reasons.map((value) => ({ value, label: t.form.reasons[value] })),
+];
+---
+
+{/* Hidden without JavaScript: the links above remain. POST keeps the data out of the URL. */}
+<div
+  class="max-w-xl"
+  data-contact-form
+  data-needs-js
+  data-messages={JSON.stringify(t.form.messages)}
+>
+  <p class="mb-6 rounded border border-accent px-4 py-3">{t.form.demo}</p>
+
+  <form method="post" class="flex flex-col gap-6">
+    <p class="text-sm text-muted">{t.form.allRequired}</p>
+    <Field name="name" label={t.form.name} autocomplete="name" required />
+    <Field name="email" label={t.form.email} type="email" autocomplete="email" required />
+    <Field name="reason" label={t.form.reason} options={options} required />
+    <Field name="message" label={t.form.message} hint={t.form.messageHint} multiline required />
+
+    <div class="absolute -left-[999rem]" aria-hidden="true">
+      <label>
+        Website
+        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+
+    <div
+      class="rounded border-2 border-error px-4 py-3"
+      role="alert"
+      tabindex="-1"
+      data-form-failure
+      hidden
+    >
+      <p data-form-failure-text></p>
+      <a class="text-accent underline underline-offset-4" href={site.links.linkedin}>
+        {t.linkedin}
+      </a>
+    </div>
+
+    <div>
+      <Button type="submit">{t.form.messages.submit}</Button>
+    </div>
+    <p class="sr-only" role="status" data-form-status></p>
+  </form>
+
+  <div class="rounded border-2 border-ok px-4 py-4" tabindex="-1" data-form-success hidden>
+    <p class="font-semibold">{t.form.successTitle}</p>
+    <p>{t.form.successText}</p>
+  </div>
+</div>
+
+<script>
+  import { submitMock } from '../../lib/contact/adapters/mock';
+  import { setupContactForm } from '../../lib/contact/form';
+
+  const root = document.querySelector<HTMLElement>('[data-contact-form]');
+  if (root) setupContactForm(root, JSON.parse(root.dataset['messages'] ?? '{}'), submitMock);
+</script>

@@ -1,0 +1,22 @@
+- id: uoc
+  title: { es: Grado en Ingeniería Informática, en: BSc in Computer Engineering }
+  institution: Universitat Oberta de Catalunya
+  startDate: 2026-09-01
+  note:
+    es: En 2.º curso, a tiempo parcial y compaginado con el trabajo.
+    en: In 2nd year, part-time alongside work.
+- id: udc
+  title:
+    es: Grado en Ingeniería Informática (1.er curso)
+    en: BSc in Computer Engineering (1st year)
+  institution: Universidade da Coruña
+  startDate: 2025-09-01
+  endDate: 2026-06-01
+- id: daw
+  title:
+    es: Técnico Superior en Desarrollo de Aplicaciones Web
+    en: Higher Technical Diploma in Web Application Development
+  institution: IES A Pinguela
+  startDate: 2023-09-01
+  endDate: 2025-06-01
+  note: { es: Matrícula de Honor., en: Graduated with Honours. }

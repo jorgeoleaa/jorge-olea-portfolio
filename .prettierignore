@@ -1,0 +1,8 @@
+dist/
+dist-e2e/
+test-results/
+.astro/
+.tools/
+.claude/
+package-lock.json
+PLAN.md

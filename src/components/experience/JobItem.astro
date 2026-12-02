@@ -1,0 +1,46 @@
+---
+import { formatPeriod } from '../../i18n/dates';
+import type { Locale } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import type { Job } from '../../lib/content';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  locale: Locale;
+  job: Job;
+  /** Adds the highlights and the stack. */
+  detailed?: boolean;
+}
+
+const { locale, job, detailed = false } = Astro.props;
+const { data } = job.entry;
+const text = job.text.data;
+---
+
+<li class="grid gap-x-12 gap-y-4 border-t border-line py-8 lg:grid-cols-[1fr_2fr]">
+  <div>
+    <p class="font-mono text-sm text-muted">{formatPeriod(data.startDate, data.endDate, locale)}</p>
+    <p class="mt-1 text-sm text-muted">{data.location[locale]}</p>
+  </div>
+  <div>
+    <h3 class="text-xl">{text.role}</h3>
+    <p class="font-medium">{data.company}</p>
+    <p class="mt-3 max-w-2xl">{text.summary}</p>
+    {detailed && (
+      <>
+        <ul class="mt-3 max-w-2xl list-disc space-y-1 pl-5 marker:text-accent">
+          {text.highlights.map((highlight) => (
+            <li>{highlight}</li>
+          ))}
+        </ul>
+        <ul class="mt-5 flex flex-wrap gap-2" aria-label={ui[locale].projects.stack}>
+          {data.stack.map((name) => (
+            <li>
+              <Tag>{name}</Tag>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </div>
+</li>

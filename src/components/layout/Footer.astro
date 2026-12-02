@@ -1,0 +1,40 @@
+---
+import { site } from '../../config/site';
+import type { Locale } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-muted">
+    <p>
+      © {year} {site.name}
+    </p>
+    <nav aria-label={ui[locale].profilesLabel}>
+      <ul class="flex gap-6">
+        <li>
+          <a
+            class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-text"
+            href={site.links.github}
+          >
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-text"
+            href={site.links.linkedin}
+          >
+            LinkedIn
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</footer>

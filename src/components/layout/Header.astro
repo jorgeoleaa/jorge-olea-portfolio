@@ -1,0 +1,89 @@
+---
+import { site } from '../../config/site';
+import { routes, type Locale, type Paths, type RouteKey } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import LanguageSwitch from './LanguageSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  paths: Paths;
+  current: RouteKey | undefined;
+}
+
+const { locale, paths, current } = Astro.props;
+const t = ui[locale];
+const pages = Object.keys(routes) as RouteKey[];
+---
+
+<header class="border-b border-line">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-3">
+    <a href={routes.home[locale]} class="py-2 font-semibold tracking-tight">
+      {site.name}
+    </a>
+
+    <button
+      type="button"
+      class="min-h-11 rounded border border-field px-4 lg:hidden"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-button
+      data-needs-js
+    >
+      {t.nav.menu}
+    </button>
+
+    <div
+      id="site-menu"
+      data-menu
+      class="flex w-full flex-col gap-4 pt-2 pb-4 lg:w-auto lg:flex-row lg:items-center lg:gap-8 lg:p-0"
+    >
+      <nav aria-label={t.nav.label}>
+        <ul class="flex flex-col gap-1 lg:flex-row lg:gap-6">
+          {pages.map((page) => (
+            <li>
+              <a
+                href={routes[page][locale]}
+                aria-current={
+                  page !== current
+                    ? undefined
+                    : paths[locale] === routes[page][locale]
+                      ? 'page'
+                      : 'true'
+                }
+                class="inline-flex min-h-11 items-center decoration-accent decoration-2 underline-offset-8 hover:underline aria-[current]:underline"
+              >
+                {t.nav.pages[page]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <LanguageSwitch locale={locale} paths={paths} />
+      <ThemeToggle locale={locale} />
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      menu.toggleAttribute('data-open', open);
+    };
+
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import { formatMonth, formatPeriod } from '../../i18n/dates';
+import { routes, type Locale } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getExperience } from '../../lib/content';
+import JobItem from '../experience/JobItem.astro';
+import PersonData from '../PersonData.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import Section from '../ui/Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) =>
+  a.data.order - b.data.order;
+const jobs = await getExperience(locale);
+const education = (await getCollection('education')).sort(
+  (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime(),
+);
+const certificates = (await getCollection('certificates')).sort(byOrder);
+const languages = (await getCollection('languages')).sort(byOrder);
+---
+
+<BaseLayout
+  locale={locale}
+  paths={routes.about}
+  current="about"
+  title={t.nav.pages.about}
+  description={t.about.intro}
+>
+  <PersonData locale={locale} />
+  <PageHeader title={t.nav.pages.about} intro={t.about.intro}>
+    <p class="mt-4 max-w-2xl text-muted">{t.about.studies}</p>
+  </PageHeader>
+
+  <Section id="experience" title={t.about.experience}>
+    <ol>
+      {jobs.map((job) => (
+        <JobItem locale={locale} job={job} detailed />
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="practices" title={t.about.practicesTitle}>
+    <ul class="max-w-2xl list-disc space-y-2 pl-5 marker:text-accent">
+      {t.about.practices.map((practice) => (
+        <li>{practice}</li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="education" title={t.about.education}>
+    <ol>
+      {education.map(({ data }) => (
+        <li class="grid gap-x-12 gap-y-2 border-t border-line py-6 lg:grid-cols-[1fr_2fr]">
+          <p class="font-mono text-sm text-muted">
+            {formatPeriod(data.startDate, data.endDate, locale)}
+          </p>
+          <div>
+            <h3 class="text-lg">{data.title[locale]}</h3>
+            <p>{data.institution}</p>
+            {data.note && <p class="text-muted">{data.note[locale]}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <div class="mx-auto grid max-w-6xl md:grid-cols-2">
+    <Section id="languages" title={t.about.languages}>
+      <dl class="space-y-3">
+        {languages.map(({ data }) => (
+          <div>
+            <dt class="font-medium">{data.name[locale]}</dt>
+            <dd class="text-muted">{data.level[locale]}</dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+
+    <Section id="certificates" title={t.about.certificates}>
+      <ul class="space-y-3">
+        {certificates.map(({ data }) => (
+          <li>
+            <p class="font-medium">{data.title[locale]}</p>
+            <p class="text-muted">
+              {data.issuer}
+              {data.date && ` · ${formatMonth(data.date, locale)}`}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  </div>
+</BaseLayout>

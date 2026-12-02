@@ -1,0 +1,11 @@
+- id: trinity-ise-iii
+  order: 1
+  title:
+    es: Trinity ISE III (C1), módulo Speaking & Listening
+    en: Trinity ISE III (C1), Speaking & Listening module
+  issuer: Trinity College London
+- id: eoi-b2
+  order: 2
+  title: { es: Certificado de inglés B2, en: English B2 certificate }
+  issuer: EOI Monforte de Lemos
+  date: 2024-06-01

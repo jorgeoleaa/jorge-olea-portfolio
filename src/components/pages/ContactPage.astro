@@ -1,0 +1,42 @@
+---
+import { site } from '../../config/site';
+import { routes, type Locale } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolveContactMode } from '../../lib/contact/submit';
+import ContactForm from '../contact/ContactForm.astro';
+import Button from '../ui/Button.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import Section from '../ui/Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const mode = resolveContactMode(import.meta.env.PUBLIC_CONTACT_MODE, import.meta.env.DEV);
+---
+
+<BaseLayout
+  locale={locale}
+  paths={routes.contact}
+  current="contact"
+  title={t.nav.pages.contact}
+  description={t.contact.intro}
+>
+  <PageHeader title={t.nav.pages.contact} intro={t.contact.intro}>
+    <div class="mt-8 flex flex-col gap-3 pb-8 sm:flex-row">
+      <Button href={site.links.linkedin}>{t.contact.linkedin}</Button>
+      <Button href={site.links.github} variant="secondary">
+        {t.contact.github}
+      </Button>
+    </div>
+  </PageHeader>
+
+  {mode !== 'off' && (
+    <Section id="form" title={t.contact.form.title}>
+      <ContactForm locale={locale} />
+    </Section>
+  )}
+</BaseLayout>

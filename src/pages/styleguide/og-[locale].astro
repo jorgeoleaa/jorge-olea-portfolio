@@ -1,0 +1,38 @@
+---
+import { Font } from 'astro:assets';
+import { site } from '../../config/site';
+import { locales, type Locale } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import '../../styles/global.css';
+
+// Only exists in development. `npm run og` turns it into public/og/<locale>.png.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? locales.map((locale) => ({ params: { locale } })) : [];
+}
+
+const locale = Astro.params.locale as Locale;
+---
+
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Open Graph</title>
+    <Font cssVariable="--font-plex-sans" />
+  </head>
+  <body>
+    <div class="flex h-[630px] w-[1200px] flex-col justify-between p-20">
+      <svg viewBox="4 5 24 22" width="132" height="121" aria-hidden="true">
+        <path d="M9 22 23 10" stroke="var(--accent)" stroke-width="2.5"></path>
+        <circle cx="9" cy="22" r="4" fill="var(--accent)"></circle>
+        <circle cx="23" cy="10" r="4" fill="var(--text)"></circle>
+      </svg>
+      <div>
+        <h1 class="text-[104px] leading-none">{site.name}</h1>
+        <p class="mt-8 text-[42px] leading-tight text-pretty text-muted">
+          {ui[locale].hero.headline}
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

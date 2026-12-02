@@ -1,0 +1,44 @@
+---
+import { projectPaths, type Locale } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import type { Project } from '../../lib/content';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  /** Level of the project title, so the page keeps a correct outline. */
+  heading?: 'h2' | 'h3';
+}
+
+const { locale, project, heading: Heading = 'h3' } = Astro.props;
+const { data } = project.entry;
+const text = project.text.data;
+const t = ui[locale].projects;
+---
+
+<article class="grid gap-x-12 gap-y-4 border-t border-line py-8 lg:grid-cols-[1fr_2fr]">
+  <div>
+    <Heading class="text-xl md:text-2xl">
+      <a
+        href={projectPaths(project.entry.id)[locale]}
+        class="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+      >
+        {text.title}
+      </a>
+    </Heading>
+    <p class="mt-2 text-sm text-muted">
+      {t.type[data.type]} · {t.status[data.status]}
+    </p>
+  </div>
+  <div>
+    <p class="max-w-2xl text-lg leading-snug">{text.summary}</p>
+    <ul class="mt-5 flex flex-wrap gap-2" aria-label={t.stack}>
+      {data.stack.map((name) => (
+        <li>
+          <Tag>{name}</Tag>
+        </li>
+      ))}
+    </ul>
+  </div>
+</article>

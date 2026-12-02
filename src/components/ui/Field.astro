@@ -1,0 +1,62 @@
+---
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email';
+  multiline?: boolean;
+  /** Renders a select. */
+  options?: { value: string; label: string }[];
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  autocomplete?: 'name' | 'email';
+}
+
+const {
+  name,
+  label,
+  type = 'text',
+  multiline,
+  options,
+  hint,
+  error,
+  required,
+  autocomplete,
+} = Astro.props;
+const control = {
+  id: name,
+  name,
+  required,
+  autocomplete,
+  'aria-invalid': error ? ('true' as const) : undefined,
+  'aria-describedby': [hint && `${name}-hint`, `${name}-error`].filter(Boolean).join(' '),
+  class:
+    'min-h-12 w-full rounded border border-field bg-surface px-3 py-2.5 aria-invalid:border-2 aria-invalid:border-error',
+};
+---
+
+<div class="flex flex-col gap-1.5">
+  <label for={name} class="font-medium">
+    {label}
+  </label>
+  {hint && (
+    <p id={`${name}-hint`} class="text-sm text-muted">
+      {hint}
+    </p>
+  )}
+  {options ? (
+    <select {...control}>
+      {options.map(({ value, label: text }) => (
+        <option value={value}>{text}</option>
+      ))}
+    </select>
+  ) : multiline ? (
+    <textarea rows="6" {...control} />
+  ) : (
+    <input type={type} {...control} />
+  )}
+  {/* Always present, so scripts can fill it in. */}
+  <p id={`${name}-error`} class="text-sm font-medium text-error" hidden={!error}>
+    {error}
+  </p>
+</div>

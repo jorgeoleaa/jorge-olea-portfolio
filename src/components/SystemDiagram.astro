@@ -1,0 +1,77 @@
+---
+import { site } from '../config/site';
+import type { Locale } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = ui[Astro.props.locale].diagram;
+const width = 92;
+const height = 36;
+
+// Coordinates are the centre of each node.
+const nodes = [
+  { label: t.nodes.spa, x: 50, y: 22 },
+  { label: t.nodes.mobile, x: 150, y: 22 },
+  { label: t.nodes.api, x: 50, y: 112 },
+  { label: t.nodes.store, x: 150, y: 112 },
+  { label: t.nodes.desktop, x: 250, y: 112 },
+  { label: t.nodes.core, x: 150, y: 202, core: true },
+  { label: 'MySQL', x: 150, y: 282 },
+];
+
+const lines = ['M50 40V94', 'M150 40V67H50', 'M50 130V157H250V130', 'M150 130V184', 'M150 220V264'];
+const joints = [
+  [50, 67],
+  [150, 157],
+];
+---
+
+<figure class="rounded border border-line bg-surface p-4 md:p-6">
+  <svg
+    viewBox="0 0 300 304"
+    role="img"
+    aria-label={t.description}
+    class="mx-auto block w-full max-w-sm font-mono"
+  >
+    <g fill="none" stroke="var(--field)" stroke-width="1.5">
+      {lines.map((d) => (
+        <path d={d} />
+      ))}
+    </g>
+    {joints.map(([cx, cy]) => (
+      <circle cx={cx} cy={cy} r="3.5" fill="var(--accent)" />
+    ))}
+    {nodes.map(({ label, x, y, core }) => (
+      <g>
+        <rect
+          x={x - (core ? 60 : width / 2)}
+          y={y - height / 2}
+          width={core ? 120 : width}
+          height={height}
+          rx="4"
+          fill={core ? 'var(--accent)' : 'var(--bg)'}
+          stroke={core ? 'var(--accent)' : 'var(--field)'}
+        />
+        <text
+          x={x}
+          y={y}
+          dy="0.35em"
+          text-anchor="middle"
+          font-size="13"
+          fill={core ? 'var(--on-accent)' : 'var(--text)'}
+        >
+          {label}
+        </text>
+      </g>
+    ))}
+  </svg>
+  <figcaption class="mt-4 text-sm text-muted">
+    {t.caption}{' '}
+    <a class="text-accent underline underline-offset-4" href={site.links.goldenBook}>
+      {t.link}
+    </a>
+  </figcaption>
+</figure>

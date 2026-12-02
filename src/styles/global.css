@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Each colour holds its light and dark value; `color-scheme` decides which applies.
+ * Text tokens meet WCAG AA (4.5:1) on --bg and --surface. --field is only for control borders (3:1).
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f7f9fb, #0d1420);
+  --surface: light-dark(#ffffff, #152032);
+  --tag: light-dark(#e8edf3, #1f2d44);
+  --line: light-dark(#d5dce5, #2a3950);
+  --field: light-dark(#6b7a90, #7488a3);
+  --text: light-dark(#0f1b2d, #e6ecf3);
+  --muted: light-dark(#4a5a70, #9fb0c4);
+  --accent: light-dark(#b4430b, #ff9a4d);
+  --accent-hover: light-dark(#8f3508, #ffb27a);
+  --on-accent: light-dark(#ffffff, #0d1420);
+  --error: light-dark(#b3261e, #ff8a80);
+  --ok: light-dark(#1b6e45, #6fcf97);
+}
+
+/* Set by the theme selector. Without it, the system preference applies. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-tag: var(--tag);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-error: var(--error);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-[1.0625rem] leading-relaxed text-text antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Case studies written in Markdown. */
+@layer components {
+  .prose {
+    @apply max-w-2xl;
+
+    h2 {
+      @apply mt-10 mb-3 text-2xl first:mt-0;
+    }
+
+    p {
+      @apply my-3;
+    }
+
+    ul {
+      @apply my-3 list-disc space-y-2 pl-5 marker:text-accent;
+    }
+  }
+}
+
+/* Controls that need JavaScript stay hidden until the inline script in the head runs. */
+html:not([data-js]) [data-needs-js] {
+  display: none;
+}
+
+/* Without JavaScript the menu is always visible. */
+@media (width < 64rem) {
+  html[data-js] [data-menu]:not([data-open]) {
+    display: none;
+  }
+}

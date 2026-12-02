@@ -1,0 +1,19 @@
+status: in-progress
+type: personal
+featured: true
+order: 1
+startDate: 2023-09-01
+stack: [Java, JAX-RS, JDBC, MySQL, Redis, React, TypeScript, React Native]
+repos:
+  - label: { es: API REST, en: REST API }
+    url: https://github.com/jorgeoleaa/thegoldenbook-rest-api
+  - label: { es: Middleware, en: Middleware }
+    url: https://github.com/jorgeoleaa/thegoldenbook-middleware
+  - label: { es: SPA, en: SPA }
+    url: https://github.com/jorgeoleaa/thegoldenbook-spa
+  - label: { es: App móvil, en: Mobile app }
+    url: https://github.com/jorgeoleaa/thegoldenbook-mobile
+  - label: { es: Tienda web, en: Web store }
+    url: https://github.com/jorgeoleaa/thegoldenbook-web
+  - label: { es: Escritorio, en: Desktop }
+    url: https://github.com/jorgeoleaa/thegoldenbook-desktop

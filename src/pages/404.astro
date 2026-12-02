@@ -1,0 +1,30 @@
+---
+import Button from '../components/ui/Button.astro';
+import { routes } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// A single page serves both languages, because the host cannot know which one the visitor wanted.
+---
+
+<BaseLayout
+  locale="es"
+  paths={routes.home}
+  title="Página no encontrada"
+  description="Esta página no existe. / This page does not exist."
+  noindex
+>
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
+    <div>
+      <h1 class="text-4xl">Página no encontrada</h1>
+      <p class="mt-4 mb-8">La dirección no existe o ha cambiado.</p>
+      <Button href={routes.projects.es}>Ver proyectos</Button>
+    </div>
+    <div lang="en">
+      <h2 class="text-4xl">Page not found</h2>
+      <p class="mt-4 mb-8">This address does not exist or has changed.</p>
+      <Button href={routes.projects.en} variant="secondary">
+        See projects
+      </Button>
+    </div>
+  </div>
+</BaseLayout>
