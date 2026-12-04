@@ -46,11 +46,11 @@ test('sends the message to the API, with a new token in each attempt', async ({ 
       : route.fulfill({ headers });
   });
 
-  await page.goto('/en/contact/');
+  await page.goto('/contact/');
   await expect(page.getByText('Demo form')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute(
     'href',
-    '/en/privacy/',
+    '/privacy/',
   );
 
   await fillAndSend(page);
@@ -65,7 +65,7 @@ test('sends the message to the API, with a new token in each attempt', async ({ 
 test('says so when Turnstile is blocked', async ({ page }) => {
   await page.route('https://challenges.cloudflare.com/**', (route) => route.abort());
   await page.route(`${apiBuild.api}/**`, (route) => route.abort());
-  await page.goto('/en/contact/');
+  await page.goto('/contact/');
   await fillAndSend(page);
   await expect(page.getByRole('alert')).toContainText('could not be verified');
   await expect(page.getByLabel('Email')).toHaveValue('ada@example.com');

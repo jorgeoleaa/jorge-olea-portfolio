@@ -13,7 +13,7 @@ const person = {
   '@type': 'Person',
   name: site.name,
   jobTitle: ui[Astro.props.locale].jobTitle,
-  url: new URL(routes.home.es, Astro.site).href,
+  url: new URL(routes.home.en, Astro.site).href,
   sameAs: [site.links.github, site.links.linkedin],
 };
 ---

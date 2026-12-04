@@ -7,23 +7,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  locale="es"
+  locale="en"
   paths={routes.home}
-  title="Página no encontrada"
-  description="Esta página no existe. / This page does not exist."
+  title="Page not found"
+  description="This page does not exist. / Esta página no existe."
   noindex
 >
-  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
+  <div class="wrap grid gap-12 py-16 md:grid-cols-2 md:py-24">
     <div>
-      <h1 class="text-4xl">Página no encontrada</h1>
-      <p class="mt-4 mb-8">La dirección no existe o ha cambiado.</p>
-      <Button href={routes.projects.es}>Ver proyectos</Button>
-    </div>
-    <div lang="en">
-      <h2 class="text-4xl">Page not found</h2>
+      <h1 class="text-4xl">Page not found</h1>
       <p class="mt-4 mb-8">This address does not exist or has changed.</p>
-      <Button href={routes.projects.en} variant="secondary">
-        See projects
+      <Button href={routes.projects.en}>See projects</Button>
+    </div>
+    <div lang="es">
+      <h2 class="text-4xl">Página no encontrada</h2>
+      <p class="mt-4 mb-8">La dirección no existe o ha cambiado.</p>
+      <Button href={routes.projects.es} variant="secondary">
+        Ver proyectos
       </Button>
     </div>
   </div>

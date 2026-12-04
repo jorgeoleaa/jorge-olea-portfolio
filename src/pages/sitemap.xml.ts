@@ -4,7 +4,7 @@ import { getProjects } from '../lib/content';
 
 export const GET: APIRoute = async ({ site }) => {
   const absolute = (path: string) => new URL(path, site).href;
-  const projects = await getProjects('es');
+  const projects = await getProjects('en');
   const pages: Paths[] = [
     ...Object.values(routes),
     privacyPaths,

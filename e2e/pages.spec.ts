@@ -37,7 +37,7 @@ test('every page is accessible, fits the screen and respects the security policy
 });
 
 test('every page has its own social metadata and a working image', async ({ page, request }) => {
-  for (const path of ['/', '/en/', '/proyectos/clinica-marta-sampil/', '/en/projects/']) {
+  for (const path of ['/', '/es/', '/es/proyectos/clinica-marta-sampil/', '/projects/']) {
     await page.goto(path);
     const meta = (property: string) =>
       page.locator(`meta[property="og:${property}"]`).getAttribute('content');

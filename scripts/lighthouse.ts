@@ -6,7 +6,7 @@ import { serve } from './serve.ts';
 
 const port = 4324;
 const debuggingPort = 9333;
-const paths = ['/', '/proyectos/', '/proyectos/clinica-marta-sampil/', '/sobre-mi/', '/contacto/'];
+const paths = ['/', '/projects/', '/projects/clinica-marta-sampil/', '/about/', '/contact/'];
 
 const server = await serve('dist', port);
 const browser = await chromium.launch({
@@ -15,7 +15,7 @@ const browser = await chromium.launch({
 });
 
 try {
-  for (const path of [...paths, '/en/']) {
+  for (const path of [...paths, '/es/']) {
     const result = await lighthouse(`http://localhost:${port}${path}`, {
       port: debuggingPort,
       logLevel: 'error',

@@ -20,8 +20,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   i18n: {
-    defaultLocale: 'es',
-    locales: ['es', 'en'],
+    defaultLocale: 'en',
+    locales: ['en', 'es'],
     routing: { prefixDefaultLocale: false },
   },
   // Font files come from npm packages, so neither the build nor visitors depend on a font CDN.
