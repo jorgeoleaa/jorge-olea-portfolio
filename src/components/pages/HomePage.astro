@@ -67,7 +67,9 @@ const textLink =
     <div class="wrap py-16 md:py-20">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="projects" class="text-2xl md:text-3xl">{t.projects.featured}</h2>
+          <h2 id="projects" class="text-2xl md:text-3xl">
+            {t.projects.featured}
+          </h2>
           <p class="mt-3 max-w-xl text-sm text-muted">{t.projects.featuredIntro}</p>
         </div>
         <a href={routes.projects[locale]} class={textLink}>
@@ -83,7 +85,10 @@ const textLink =
   </section>
 
   {/* Experience and education */}
-  <section aria-labelledby="experience" class="wrap grid gap-8 py-16 md:py-20 lg:grid-cols-[16rem_1fr]">
+  <section
+    aria-labelledby="experience"
+    class="wrap grid gap-8 py-16 md:py-20 lg:grid-cols-[16rem_1fr]"
+  >
     <h2 id="experience" class="max-w-[12ch] text-2xl leading-snug md:text-3xl">
       {t.about.timelineTitle}
     </h2>
@@ -107,7 +112,9 @@ const textLink =
   <section aria-labelledby="about" class="bg-sand">
     <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[1fr_20rem] lg:items-start">
       <div class="max-w-2xl">
-        <h2 id="about" class="text-2xl md:text-3xl">{t.nav.pages.about}</h2>
+        <h2 id="about" class="text-2xl md:text-3xl">
+          {t.nav.pages.about}
+        </h2>
         <p class="mt-6 text-pretty">{t.about.story[0]}</p>
         <p class="mt-3 text-pretty">{t.about.studies}</p>
         <a href={routes.about[locale]} class:list={[textLink, 'mt-4']}>
@@ -128,14 +135,20 @@ const textLink =
   {/* Contact */}
   <section aria-labelledby="contact" class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-2">
     <div>
-      <h2 id="contact" class="max-w-md text-4xl leading-[1.05] md:text-5xl">{t.contact.title}</h2>
+      <h2 id="contact" class="max-w-md text-4xl leading-[1.05] md:text-5xl">
+        {t.contact.title}
+      </h2>
       <p class="mt-5 max-w-md text-muted">{t.contact.intro}</p>
       <ul class="mt-4 flex flex-wrap gap-x-6">
         <li>
-          <a href={site.links.linkedin} class={textLink}>{t.contact.linkedin}</a>
+          <a href={site.links.linkedin} class={textLink}>
+            {t.contact.linkedin}
+          </a>
         </li>
         <li>
-          <a href={site.links.github} class={textLink}>{t.contact.github}</a>
+          <a href={site.links.github} class={textLink}>
+            {t.contact.github}
+          </a>
         </li>
       </ul>
     </div>

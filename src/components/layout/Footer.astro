@@ -14,17 +14,25 @@ const link = 'inline-flex min-h-11 items-center hover:text-text hover:underline 
 
 <footer class="wrap">
   <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-line py-4 text-xs text-muted">
-    <p>© {year} {site.name}</p>
+    <p>
+      © {year} {site.name}
+    </p>
     <nav aria-label={ui[locale].profilesLabel}>
       <ul class="flex flex-wrap gap-x-6">
         <li>
-          <a class={link} href={site.links.github}>GitHub</a>
+          <a class={link} href={site.links.github}>
+            GitHub
+          </a>
         </li>
         <li>
-          <a class={link} href={site.links.linkedin}>LinkedIn</a>
+          <a class={link} href={site.links.linkedin}>
+            LinkedIn
+          </a>
         </li>
         <li>
-          <a class={link} href={privacyPaths[locale]}>{ui[locale].privacy.title}</a>
+          <a class={link} href={privacyPaths[locale]}>
+            {ui[locale].privacy.title}
+          </a>
         </li>
       </ul>
     </nav>

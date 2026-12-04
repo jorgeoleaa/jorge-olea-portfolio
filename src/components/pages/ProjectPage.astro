@@ -46,7 +46,11 @@ const linkClass =
   description={text.summary}
   image={image}
 >
-  <PageHeader title={text.title} intro={text.summary} eyebrow={`${t.type[data.type]} · ${t.status[data.status]}`}>
+  <PageHeader
+    title={text.title}
+    intro={text.summary}
+    eyebrow={`${t.type[data.type]} · ${t.status[data.status]}`}
+  >
     {data.demoUrl && (
       <div class="mt-6">
         <Button href={data.demoUrl}>{t.demo}</Button>
