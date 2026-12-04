@@ -32,10 +32,12 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang={locale}>
+{/* Light only. data-theme also tells the Turnstile widget to stay light. */}
+<html lang={locale} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {(noindex || !site.indexable) && <meta name="robots" content="noindex" />}
@@ -47,7 +49,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
         {locales.map((l) => (
           <link rel="alternate" hreflang={l} href={absolute(paths[l])} />
         ))}
-        <link rel="alternate" hreflang="x-default" href={absolute(paths.es)} />
+        <link rel="alternate" hreflang="x-default" href={absolute(paths.en)} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={site.name} />
         <meta property="og:title" content={fullTitle} />
@@ -63,20 +65,14 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     )}
     <Font cssVariable="--font-plex-sans" preload />
     <Font cssVariable="--font-plex-mono" />
-    {/* Runs before the first paint so the saved theme never flashes. */}
+    {/* Runs before the first paint, so controls that need JavaScript never flash. */}
     <script is:inline>
       document.documentElement.dataset.js = '';
-      try {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-      } catch {
-        // Storage can be blocked. The system theme applies.
-      }
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <a
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-on-ink"
       href="#content"
     >
       {t.skipToContent}

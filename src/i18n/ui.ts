@@ -11,10 +11,12 @@ interface UiStrings {
   skipToContent: string;
   nav: { label: string; menu: string; pages: Record<RouteKey, string> };
   languageLabel: string;
-  theme: { label: string; system: string; light: string; dark: string };
   profilesLabel: string;
   hero: {
+    /** Also the alt text of the social image, so it must match public/og. */
     headline: string;
+    eyebrow: string;
+    title: string;
     summary: string;
     skillsLabel: string;
     projects: string;
@@ -22,9 +24,11 @@ interface UiStrings {
   };
   projects: {
     featured: string;
+    featuredIntro: string;
     all: string;
     intro: string;
     details: string;
+    caseStudy: string;
     role: string;
     statusLabel: string;
     period: string;
@@ -37,7 +41,11 @@ interface UiStrings {
   };
   about: {
     intro: string;
+    story: string[];
     studies: string;
+    nowTitle: string;
+    now: string[];
+    timelineTitle: string;
     experience: string;
     more: string;
     practicesTitle: string;
@@ -47,6 +55,7 @@ interface UiStrings {
     certificates: string;
   };
   contact: {
+    title: string;
     intro: string;
     linkedin: string;
     github: string;
@@ -99,21 +108,26 @@ export const ui: Record<Locale, UiStrings> = {
       },
     },
     languageLabel: 'Idioma',
-    theme: { label: 'Tema', system: 'Auto', light: 'Claro', dark: 'Oscuro' },
     profilesLabel: 'Perfiles',
     hero: {
       headline: 'Ingeniero de software. Backend Java e integraciones, con Angular en el frontend.',
+      eyebrow: 'Ingeniero de software · Java y Angular · Galicia',
+      title: 'Construyo software fiable, del backend a la interfaz.',
       summary:
-        'Trabajo en el motor de reservas de un grupo hotelero, conectándolo con proveedores externos.',
+        'Trabajo en IgmWeb (Grupo Hotusa), en el motor de reservas de la cadena: integraciones en Java con proveedores externos, bases de datos relacionales y algo de Angular. A la vez, estudio Ingeniería Informática en la UOC.',
       skillsLabel: 'Tecnologías principales',
       projects: 'Ver proyectos',
       contact: 'Contactar',
     },
     projects: {
-      featured: 'Proyectos destacados',
+      featured: 'Proyectos seleccionados',
+      featuredIntro:
+        'Una plataforma con cinco aplicaciones sobre un núcleo Java, la API en Spring Boot que recibe este formulario y una web hecha para una clienta real. En cada uno cuento el problema, cómo lo resolví y las decisiones técnicas.',
       all: 'Ver todos los proyectos',
-      intro: 'Lo que he construido, con el problema, las decisiones técnicas y el código.',
+      intro:
+        'Proyectos que he diseñado y construido de principio a fin. En cada uno explico el problema, la solución, las decisiones técnicas y dónde está el código.',
       details: 'Ficha del proyecto',
+      caseStudy: 'Ver caso',
       role: 'Mi papel',
       statusLabel: 'Tipo y estado',
       period: 'Periodo',
@@ -127,8 +141,20 @@ export const ui: Record<Locale, UiStrings> = {
     about: {
       intro:
         'Trabajo con Java y SQL en código de producción, donde importan más la corrección y la fiabilidad que la novedad.',
+      story: [
+        'Me gusta hacerme cargo de un problema de principio a fin: hablar con quien lo necesita, diseñar la solución y llevarla a producción.',
+        'Hoy trabajo en el motor de reservas de un grupo hotelero, donde cada integración con un proveedor externo tiene que mover disponibilidad, tarifas y reservas sin perder un dato. Antes, en unas prácticas en Portugal, construí una API para conectar Bagisto con otros sistemas y trabajé en un equipo internacional, en inglés y portugués.',
+        'Fuera del trabajo sigo construyendo: The Golden Book, una plataforma de venta de libros con cinco aplicaciones sobre un mismo núcleo en Java, y la web de una clínica oftalmológica que ya está en producción.',
+      ],
       studies:
-        'Vivo en Galicia y compagino el trabajo con el Grado en Ingeniería Informática en la UOC.',
+        'Vivo en Galicia y compagino el trabajo con 2.º del Grado en Ingeniería Informática en la UOC, a tiempo parcial. Antes terminé el ciclo superior de Desarrollo de Aplicaciones Web con Matrícula de Honor.',
+      nowTitle: 'ahora',
+      now: [
+        'Rehaciendo The Golden Book con Spring.',
+        'Cursando 2.º de Ingeniería Informática en la UOC.',
+        'Manteniendo las integraciones con proveedores del motor de reservas.',
+      ],
+      timelineTitle: 'Experiencia y formación',
       experience: 'Experiencia',
       more: 'Ver mi trayectoria completa',
       practicesTitle: 'Cómo trabajo',
@@ -143,7 +169,9 @@ export const ui: Record<Locale, UiStrings> = {
       certificates: 'Certificados',
     },
     contact: {
-      intro: '¿Tienes una oferta, un proyecto o una pregunta? Escríbeme por LinkedIn.',
+      title: 'Construyamos algo.',
+      intro:
+        '¿Tienes una oferta de trabajo, un proyecto o una pregunta? Escríbeme con el formulario o por LinkedIn y te responderé por email.',
       linkedin: 'Escribir por LinkedIn',
       github: 'Ver GitHub',
       form: {
@@ -221,21 +249,26 @@ export const ui: Record<Locale, UiStrings> = {
       pages: { home: 'Home', projects: 'Projects', about: 'About', contact: 'Contact' },
     },
     languageLabel: 'Language',
-    theme: { label: 'Theme', system: 'Auto', light: 'Light', dark: 'Dark' },
     profilesLabel: 'Profiles',
     hero: {
       headline: 'Software engineer. Java backend and integrations, with Angular on the frontend.',
+      eyebrow: 'Software engineer · Java & Angular · Galicia, Spain',
+      title: 'I build reliable software, from the backend to the interface.',
       summary:
-        'I work on the booking engine of a hotel group, connecting it with external providers.',
+        'I work at IgmWeb (Grupo Hotusa) on the hotel booking engine: Java integrations with external providers, relational databases and some Angular. Alongside work, I study Computer Engineering at UOC.',
       skillsLabel: 'Main technologies',
       projects: 'See projects',
       contact: 'Contact me',
     },
     projects: {
-      featured: 'Featured projects',
+      featured: 'Selected work',
+      featuredIntro:
+        'A platform with five applications on a Java core, the Spring Boot API behind this contact form and a website built for a real client. Each one covers the problem, how I solved it and the technical decisions.',
       all: 'See all projects',
-      intro: 'What I have built, with the problem, the technical decisions and the code.',
+      intro:
+        'Projects I have designed and built end to end. Each one explains the problem, the solution, the technical decisions and where to find the code.',
       details: 'Project details',
+      caseStudy: 'Case study',
       role: 'My role',
       statusLabel: 'Type and status',
       period: 'Period',
@@ -249,8 +282,20 @@ export const ui: Record<Locale, UiStrings> = {
     about: {
       intro:
         'I work with Java and SQL in production code, where correctness and reliability matter more than novelty.',
+      story: [
+        'I like owning a problem end to end: talking to the people who need it, designing the solution and shipping it to production.',
+        'Today I work on the booking engine of a hotel group, where every integration with an external provider has to move availability, rates and reservations without losing a single record. Before that, during an internship in Portugal, I built an API to connect Bagisto with other systems and worked in an international team, in English and Portuguese.',
+        'Outside work I keep building: The Golden Book, a book-selling platform with five applications on one shared Java core, and the website of an ophthalmology clinic that is already live.',
+      ],
       studies:
-        'I live in Galicia, Spain, and combine work with a BSc in Computer Engineering at UOC.',
+        'I live in Galicia, Spain, and combine work with the second year of a part-time BSc in Computer Engineering at UOC. Before that, I completed a Higher Diploma in Web Application Development with honours.',
+      nowTitle: 'now',
+      now: [
+        'Rebuilding The Golden Book with Spring.',
+        'Second year of Computer Engineering at UOC.',
+        'Maintaining the provider integrations of the booking engine.',
+      ],
+      timelineTitle: 'Experience & education',
       experience: 'Experience',
       more: 'See my full background',
       practicesTitle: 'How I work',
@@ -265,7 +310,9 @@ export const ui: Record<Locale, UiStrings> = {
       certificates: 'Certificates',
     },
     contact: {
-      intro: 'Do you have an offer, a project or a question? Write to me on LinkedIn.',
+      title: 'Let’s build something.',
+      intro:
+        'Do you have a job offer, a project or a question? Use the form or write to me on LinkedIn, and I will reply by email.',
       linkedin: 'Write on LinkedIn',
       github: 'See GitHub',
       form: {

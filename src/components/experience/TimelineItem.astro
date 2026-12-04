@@ -1,0 +1,24 @@
+---
+interface Props {
+  period: string;
+  /** Shown under the period, such as the city. */
+  place?: string | undefined;
+  title: string;
+  organisation: string;
+}
+
+const { period, place, title, organisation } = Astro.props;
+---
+
+{/* One row of the experience and education timeline. Goes inside an <ol>. */}
+<li class="grid gap-x-10 gap-y-1 border-t border-line py-5 sm:grid-cols-[9rem_1fr]">
+  <div class="font-mono text-xs leading-relaxed text-muted">
+    <p>{period}</p>
+    {place && <p>{place}</p>}
+  </div>
+  <div>
+    <h3 class="text-base">{title}</h3>
+    <p class="text-sm text-accent">{organisation}</p>
+    <slot />
+  </div>
+</li>

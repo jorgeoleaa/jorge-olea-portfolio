@@ -31,12 +31,12 @@ const control = {
   'aria-invalid': error ? ('true' as const) : undefined,
   'aria-describedby': [hint && `${name}-hint`, `${name}-error`].filter(Boolean).join(' '),
   class:
-    'min-h-12 w-full rounded border border-field bg-surface px-3 py-2.5 aria-invalid:border-2 aria-invalid:border-error',
+    'min-h-11 w-full rounded-md border border-field bg-surface px-3 py-2 text-text aria-invalid:border-2 aria-invalid:border-error',
 };
 ---
 
 <div class="flex flex-col gap-1.5">
-  <label for={name} class="font-medium">
+  <label for={name} class="text-sm font-semibold">
     {label}
   </label>
   {hint && (

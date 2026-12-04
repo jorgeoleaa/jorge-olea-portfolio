@@ -1,16 +1,18 @@
 ---
+import { getCollection } from 'astro:content';
 import { site } from '../../config/site';
+import { formatPeriod } from '../../i18n/dates';
 import { routes, type Locale } from '../../i18n/routes';
 import { ui } from '../../i18n/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getExperience, getProjects } from '../../lib/content';
-import PersonData from '../PersonData.astro';
+import { resolveContactMode } from '../../lib/contact/submit';
+import ContactForm from '../contact/ContactForm.astro';
 import JobItem from '../experience/JobItem.astro';
+import TimelineItem from '../experience/TimelineItem.astro';
+import PersonData from '../PersonData.astro';
 import ProjectItem from '../projects/ProjectItem.astro';
-import SystemDiagram from '../SystemDiagram.astro';
 import Button from '../ui/Button.astro';
-import Section from '../ui/Section.astro';
-import Tag from '../ui/Tag.astro';
 
 interface Props {
   locale: Locale;
@@ -20,25 +22,29 @@ const { locale } = Astro.props;
 const t = ui[locale];
 const featured = (await getProjects(locale)).filter(({ entry }) => entry.data.featured);
 const jobs = await getExperience(locale);
-const skills = ['Java', 'SQL', 'REST', 'Angular', 'TypeScript'];
-const moreLink =
-  'inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-hover';
+const education = (await getCollection('education')).sort(
+  (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime(),
+);
+const mode = resolveContactMode(import.meta.env.PUBLIC_CONTACT_MODE, import.meta.env.DEV);
+// Shown in pairs, one pair per line, beside the hero.
+const skills = [
+  ['Java', 'SQL'],
+  ['REST', 'Angular'],
+  ['TypeScript', 'Git'],
+];
+const textLink =
+  'inline-flex min-h-11 items-center text-sm font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent';
 ---
 
 <BaseLayout locale={locale} paths={routes.home} current="home" description={t.description}>
   <PersonData locale={locale} />
-  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 md:py-20 lg:grid-cols-[3fr_2fr] lg:gap-16">
+
+  {/* Hero */}
+  <div class="wrap grid gap-12 pt-14 pb-20 md:pt-20 md:pb-24 lg:grid-cols-[1fr_auto] lg:items-end">
     <div>
-      <h1 class="text-4xl md:text-6xl">{site.name}</h1>
-      <p class="mt-5 max-w-xl text-xl leading-snug text-pretty md:text-2xl">{t.hero.headline}</p>
-      <p class="mt-4 max-w-xl text-muted">{t.hero.summary}</p>
-      <ul class="mt-6 flex flex-wrap gap-2" aria-label={t.hero.skillsLabel}>
-        {skills.map((skill) => (
-          <li>
-            <Tag>{skill}</Tag>
-          </li>
-        ))}
-      </ul>
+      <p class="eyebrow">// {t.hero.eyebrow}</p>
+      <h1 class="mt-4 max-w-3xl text-4xl leading-[1.05] md:text-[3.5rem]">{t.hero.title}</h1>
+      <p class="mt-6 max-w-xl text-pretty text-muted">{t.hero.summary}</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <Button href={routes.projects[locale]}>{t.hero.projects}</Button>
         <Button href={routes.contact[locale]} variant="secondary">
@@ -46,26 +52,93 @@ const moreLink =
         </Button>
       </div>
     </div>
-    <SystemDiagram locale={locale} />
+    <ul
+      class="space-y-1.5 border-l border-field py-1 pl-4 font-mono text-xs text-muted"
+      aria-label={t.hero.skillsLabel}
+    >
+      {skills.map((pair) => (
+        <li>{pair.join(' · ')}</li>
+      ))}
+    </ul>
   </div>
 
-  <Section id="projects" title={t.projects.featured}>
-    {featured.map((project) => (
-      <ProjectItem locale={locale} project={project} />
-    ))}
-    <a href={routes.projects[locale]} class={moreLink}>
-      {t.projects.all}
-    </a>
-  </Section>
+  {/* Work: a dark band on the light page. */}
+  <section aria-labelledby="projects" class="bg-band text-text scheme-dark">
+    <div class="wrap py-16 md:py-20">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 id="projects" class="text-2xl md:text-3xl">{t.projects.featured}</h2>
+          <p class="mt-3 max-w-xl text-sm text-muted">{t.projects.featuredIntro}</p>
+        </div>
+        <a href={routes.projects[locale]} class={textLink}>
+          {t.projects.all} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {featured.map((project) => (
+          <ProjectItem locale={locale} project={project} />
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <Section id="experience" title={t.about.experience}>
-    <ol>
+  {/* Experience and education */}
+  <section aria-labelledby="experience" class="wrap grid gap-8 py-16 md:py-20 lg:grid-cols-[16rem_1fr]">
+    <h2 id="experience" class="max-w-[12ch] text-2xl leading-snug md:text-3xl">
+      {t.about.timelineTitle}
+    </h2>
+    <ol class="border-b border-line">
       {jobs.map((job) => (
         <JobItem locale={locale} job={job} />
       ))}
+      {education.map(({ data }) => (
+        <TimelineItem
+          period={formatPeriod(data.startDate, data.endDate, locale)}
+          title={data.title[locale]}
+          organisation={data.institution}
+        >
+          {data.note && <p class="mt-2 text-sm text-muted">{data.note[locale]}</p>}
+        </TimelineItem>
+      ))}
     </ol>
-    <a href={routes.about[locale]} class={moreLink}>
-      {t.about.more}
-    </a>
-  </Section>
+  </section>
+
+  {/* About */}
+  <section aria-labelledby="about" class="bg-sand">
+    <div class="wrap grid gap-10 py-16 md:py-20 lg:grid-cols-[1fr_20rem] lg:items-start">
+      <div class="max-w-2xl">
+        <h2 id="about" class="text-2xl md:text-3xl">{t.nav.pages.about}</h2>
+        <p class="mt-6 text-pretty">{t.about.story[0]}</p>
+        <p class="mt-3 text-pretty">{t.about.studies}</p>
+        <a href={routes.about[locale]} class:list={[textLink, 'mt-4']}>
+          {t.about.more} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="rounded-lg bg-bg p-5">
+        <h3 class="eyebrow font-normal">/{t.about.nowTitle}</h3>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm marker:text-muted">
+          {t.about.now.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* Contact */}
+  <section aria-labelledby="contact" class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-2">
+    <div>
+      <h2 id="contact" class="max-w-md text-4xl leading-[1.05] md:text-5xl">{t.contact.title}</h2>
+      <p class="mt-5 max-w-md text-muted">{t.contact.intro}</p>
+      <ul class="mt-4 flex flex-wrap gap-x-6">
+        <li>
+          <a href={site.links.linkedin} class={textLink}>{t.contact.linkedin}</a>
+        </li>
+        <li>
+          <a href={site.links.github} class={textLink}>{t.contact.github}</a>
+        </li>
+      </ul>
+    </div>
+    {mode !== 'off' && <ContactForm locale={locale} mode={mode} />}
+  </section>
 </BaseLayout>

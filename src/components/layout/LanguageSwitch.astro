@@ -11,7 +11,7 @@ const { locale, paths } = Astro.props;
 ---
 
 <nav aria-label={ui[locale].languageLabel}>
-  <ul class="flex gap-4">
+  <ul class="inline-flex rounded-md border border-line p-0.5">
     {locales.map((l) => (
       <li>
         <a
@@ -19,9 +19,11 @@ const { locale, paths } = Astro.props;
           lang={l}
           hreflang={l}
           aria-current={l === locale ? 'true' : undefined}
-          class="inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-text aria-[current]:font-semibold aria-[current]:text-text aria-[current]:no-underline"
+          class="flex min-h-9 min-w-9 items-center justify-center rounded px-2.5 font-mono text-xs text-muted uppercase hover:text-text aria-[current]:bg-ink aria-[current]:text-on-ink"
         >
-          {localeNames[l]}
+          {/* Short code on screen, full name for assistive technology. */}
+          <span aria-hidden="true">{l}</span>
+          <span class="sr-only">{localeNames[l]}</span>
         </a>
       </li>
     ))}

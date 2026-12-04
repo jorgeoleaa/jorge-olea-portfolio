@@ -9,36 +9,22 @@ interface Props {
 
 const { locale } = Astro.props;
 const year = new Date().getFullYear();
+const link = 'inline-flex min-h-11 items-center hover:text-text hover:underline underline-offset-4';
 ---
 
-<footer class="border-t border-line">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-muted">
-    <p>
-      © {year} {site.name} ·{' '}
-      <a
-        class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-text"
-        href={privacyPaths[locale]}
-      >
-        {ui[locale].privacy.title}
-      </a>
-    </p>
+<footer class="wrap">
+  <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-line py-4 text-xs text-muted">
+    <p>© {year} {site.name}</p>
     <nav aria-label={ui[locale].profilesLabel}>
-      <ul class="flex gap-6">
+      <ul class="flex flex-wrap gap-x-6">
         <li>
-          <a
-            class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-text"
-            href={site.links.github}
-          >
-            GitHub
-          </a>
+          <a class={link} href={site.links.github}>GitHub</a>
         </li>
         <li>
-          <a
-            class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-text"
-            href={site.links.linkedin}
-          >
-            LinkedIn
-          </a>
+          <a class={link} href={site.links.linkedin}>LinkedIn</a>
+        </li>
+        <li>
+          <a class={link} href={privacyPaths[locale]}>{ui[locale].privacy.title}</a>
         </li>
       </ul>
     </nav>

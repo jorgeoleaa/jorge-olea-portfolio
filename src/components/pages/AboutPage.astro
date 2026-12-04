@@ -6,6 +6,7 @@ import { ui } from '../../i18n/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getExperience } from '../../lib/content';
 import JobItem from '../experience/JobItem.astro';
+import TimelineItem from '../experience/TimelineItem.astro';
 import PersonData from '../PersonData.astro';
 import PageHeader from '../ui/PageHeader.astro';
 import Section from '../ui/Section.astro';
@@ -34,12 +35,17 @@ const languages = (await getCollection('languages')).sort(byOrder);
   description={t.about.intro}
 >
   <PersonData locale={locale} />
-  <PageHeader title={t.nav.pages.about} intro={t.about.intro}>
-    <p class="mt-4 max-w-2xl text-muted">{t.about.studies}</p>
+  <PageHeader title={t.nav.pages.about} intro={t.about.intro} eyebrow={t.jobTitle}>
+    <div class="mt-8 max-w-2xl space-y-3">
+      {t.about.story.map((paragraph) => (
+        <p class="text-pretty">{paragraph}</p>
+      ))}
+      <p class="text-pretty">{t.about.studies}</p>
+    </div>
   </PageHeader>
 
   <Section id="experience" title={t.about.experience}>
-    <ol>
+    <ol class="border-b border-line">
       {jobs.map((job) => (
         <JobItem locale={locale} job={job} detailed />
       ))}
@@ -47,7 +53,7 @@ const languages = (await getCollection('languages')).sort(byOrder);
   </Section>
 
   <Section id="practices" title={t.about.practicesTitle}>
-    <ul class="max-w-2xl list-disc space-y-2 pl-5 marker:text-accent">
+    <ul class="max-w-2xl list-disc space-y-2 rounded-lg bg-sand py-5 pr-5 pl-10 marker:text-accent">
       {t.about.practices.map((practice) => (
         <li>{practice}</li>
       ))}
@@ -55,18 +61,15 @@ const languages = (await getCollection('languages')).sort(byOrder);
   </Section>
 
   <Section id="education" title={t.about.education}>
-    <ol>
+    <ol class="border-b border-line">
       {education.map(({ data }) => (
-        <li class="grid gap-x-12 gap-y-2 border-t border-line py-6 lg:grid-cols-[1fr_2fr]">
-          <p class="font-mono text-sm text-muted">
-            {formatPeriod(data.startDate, data.endDate, locale)}
-          </p>
-          <div>
-            <h3 class="text-lg">{data.title[locale]}</h3>
-            <p>{data.institution}</p>
-            {data.note && <p class="text-muted">{data.note[locale]}</p>}
-          </div>
-        </li>
+        <TimelineItem
+          period={formatPeriod(data.startDate, data.endDate, locale)}
+          title={data.title[locale]}
+          organisation={data.institution}
+        >
+          {data.note && <p class="mt-2 text-sm text-muted">{data.note[locale]}</p>}
+        </TimelineItem>
       ))}
     </ol>
   </Section>

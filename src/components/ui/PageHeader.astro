@@ -2,13 +2,16 @@
 interface Props {
   title: string;
   intro: string;
+  /** Short monospaced label above the title. */
+  eyebrow?: string;
 }
 
-const { title, intro } = Astro.props;
+const { title, intro, eyebrow } = Astro.props;
 ---
 
-<header class="mx-auto max-w-6xl px-5 pt-12 pb-4 md:pt-20">
-  <h1 class="text-4xl md:text-5xl">{title}</h1>
-  <p class="mt-5 max-w-2xl text-xl leading-snug text-pretty">{intro}</p>
+<header class="wrap pt-12 pb-4 md:pt-20">
+  {eyebrow && <p class="eyebrow mb-4">// {eyebrow}</p>}
+  <h1 class="text-4xl leading-[1.05] md:text-6xl">{title}</h1>
+  <p class="mt-6 max-w-2xl text-lg leading-snug text-pretty text-muted">{intro}</p>
   <slot />
 </header>

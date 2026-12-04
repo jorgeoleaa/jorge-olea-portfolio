@@ -6,8 +6,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { resolveContactMode } from '../../lib/contact/submit';
 import ContactForm from '../contact/ContactForm.astro';
 import Button from '../ui/Button.astro';
-import PageHeader from '../ui/PageHeader.astro';
-import Section from '../ui/Section.astro';
 
 interface Props {
   locale: Locale;
@@ -25,18 +23,28 @@ const mode = resolveContactMode(import.meta.env.PUBLIC_CONTACT_MODE, import.meta
   title={t.nav.pages.contact}
   description={t.contact.intro}
 >
-  <PageHeader title={t.nav.pages.contact} intro={t.contact.intro}>
-    <div class="mt-8 flex flex-col gap-3 pb-8 sm:flex-row">
-      <Button href={site.links.linkedin}>{t.contact.linkedin}</Button>
-      <Button href={site.links.github} variant="secondary">
-        {t.contact.github}
-      </Button>
-    </div>
-  </PageHeader>
+  {/* One grid, as in the contact section of the home page: intro and links beside the form. */}
+  <div class="wrap grid gap-12 pt-12 pb-20 md:pt-20 lg:grid-cols-2 lg:gap-16">
+    <header class="lg:sticky lg:top-8 lg:self-start">
+      <p class="eyebrow mb-4">// {site.name}</p>
+      <h1 class="text-4xl leading-[1.05] md:text-6xl">{t.nav.pages.contact}</h1>
+      <p class="mt-6 max-w-md text-lg leading-snug text-pretty text-muted">{t.contact.intro}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Button href={site.links.linkedin}>{t.contact.linkedin}</Button>
+        <Button href={site.links.github} variant="secondary">
+          {t.contact.github}
+        </Button>
+      </div>
+    </header>
 
-  {mode !== 'off' && (
-    <Section id="form" title={t.contact.form.title}>
-      <ContactForm locale={locale} mode={mode} />
-    </Section>
-  )}
+    {/* Hidden without JavaScript, like the form itself, so the heading never stands alone. */}
+    {mode !== 'off' && (
+      <section aria-labelledby="form" data-needs-js>
+        <h2 id="form" class="mb-6 text-xl md:text-2xl">
+          {t.contact.form.title}
+        </h2>
+        <ContactForm locale={locale} mode={mode} />
+      </section>
+    )}
+  </div>
 </BaseLayout>

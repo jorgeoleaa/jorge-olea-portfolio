@@ -46,7 +46,7 @@ const linkClass =
   description={text.summary}
   image={image}
 >
-  <PageHeader title={text.title} intro={text.summary}>
+  <PageHeader title={text.title} intro={text.summary} eyebrow={`${t.type[data.type]} · ${t.status[data.status]}`}>
     {data.demoUrl && (
       <div class="mt-6">
         <Button href={data.demoUrl}>{t.demo}</Button>
@@ -54,27 +54,27 @@ const linkClass =
     )}
   </PageHeader>
 
-  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-8 lg:grid-cols-[1fr_2fr]">
+  <div class="wrap grid gap-12 py-10 pb-20 lg:grid-cols-[1fr_2fr]">
     <aside aria-label={t.details}>
-      <dl class="space-y-5 border-t border-line pt-6">
+      <dl class="space-y-5 rounded-lg bg-sand p-5 text-sm">
         <div>
-          <dt class="text-sm text-muted">{t.role}</dt>
+          <dt class="font-mono text-xs text-muted">{t.role}</dt>
           <dd>{text.role}</dd>
         </div>
         <div>
-          <dt class="text-sm text-muted">{t.statusLabel}</dt>
+          <dt class="font-mono text-xs text-muted">{t.statusLabel}</dt>
           <dd>
             {t.type[data.type]} · {t.status[data.status]}
           </dd>
         </div>
         {data.startDate && (
           <div>
-            <dt class="text-sm text-muted">{t.period}</dt>
+            <dt class="font-mono text-xs text-muted">{t.period}</dt>
             <dd>{formatPeriod(data.startDate, data.endDate, locale)}</dd>
           </div>
         )}
         <div>
-          <dt class="mb-2 text-sm text-muted">{t.stack}</dt>
+          <dt class="mb-2 font-mono text-xs text-muted">{t.stack}</dt>
           <dd class="flex flex-wrap gap-2">
             {data.stack.map((name) => (
               <Tag>{name}</Tag>
@@ -83,7 +83,7 @@ const linkClass =
         </div>
         {data.repos.length > 0 && (
           <div>
-            <dt class="text-sm text-muted">{t.code}</dt>
+            <dt class="font-mono text-xs text-muted">{t.code}</dt>
             {data.repos.map(({ label, url }) => (
               <dd>
                 <a href={url} class={linkClass}>
@@ -104,7 +104,7 @@ const linkClass =
           widths={[400, 800, 1200]}
           sizes="(min-width: 64rem) 700px, 100vw"
           loading={index === 0 ? 'eager' : 'lazy'}
-          class="mb-10 h-auto w-full rounded border border-line"
+          class="mb-10 h-auto w-full rounded-lg border border-line"
         />
       ))}
       <div class="prose">

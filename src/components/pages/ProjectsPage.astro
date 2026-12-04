@@ -1,4 +1,5 @@
 ---
+import { site } from '../../config/site';
 import { routes, type Locale } from '../../i18n/routes';
 import { ui } from '../../i18n/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -22,10 +23,12 @@ const projects = await getProjects(locale);
   title={t.nav.pages.projects}
   description={t.projects.intro}
 >
-  <PageHeader title={t.nav.pages.projects} intro={t.projects.intro} />
-  <div class="mx-auto max-w-6xl px-5 py-12">
-    {projects.map((project) => (
-      <ProjectItem locale={locale} project={project} heading="h2" />
-    ))}
+  <PageHeader title={t.nav.pages.projects} intro={t.projects.intro} eyebrow={site.name} />
+  <div class="mt-12 bg-band text-text scheme-dark">
+    <div class="wrap grid gap-5 py-16 md:grid-cols-2 md:py-20">
+      {projects.map((project) => (
+        <ProjectItem locale={locale} project={project} heading="h2" />
+      ))}
+    </div>
   </div>
 </BaseLayout>

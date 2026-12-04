@@ -28,12 +28,8 @@ const options = [
   data-needs-js
   data-messages={JSON.stringify(t.form.messages)}
 >
-  {mode === 'mock' && (
-    <p class="mb-6 rounded border border-accent px-4 py-3">{t.form.demo.notice}</p>
-  )}
-
-  <form method="post" class="flex flex-col gap-6">
-    <p class="text-sm text-muted">{t.form.allRequired}</p>
+  <form method="post" class="flex flex-col gap-5">
+    <p class="text-xs text-muted">{t.form.allRequired}</p>
     <Field name="name" label={t.form.name} autocomplete="name" required />
     <Field name="email" label={t.form.email} type="email" autocomplete="email" required />
     <Field name="reason" label={t.form.reason} options={options} required />
@@ -47,7 +43,7 @@ const options = [
     </div>
 
     <div
-      class="rounded border-2 border-error px-4 py-3"
+      class="rounded-md border-2 border-error px-4 py-3 text-sm"
       role="alert"
       tabindex="-1"
       data-form-failure
@@ -59,7 +55,7 @@ const options = [
       </a>
     </div>
 
-    <p class="text-sm text-muted">
+    <p class="text-xs text-muted">
       {t.form.privacy.text}{' '}
       <a class="text-accent underline underline-offset-4" href={privacyPaths[locale]}>
         {t.form.privacy.link}
@@ -69,13 +65,14 @@ const options = [
     {/* Turnstile only shows something here when it needs the visitor to act. */}
     {mode === 'api' && <div class="empty:hidden" data-turnstile />}
 
-    <div>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
       <Button type="submit">{t.form.messages.submit}</Button>
+      {mode === 'mock' && <p class="text-xs text-muted">{t.form.demo.notice}</p>}
     </div>
     <p class="sr-only" role="status" data-form-status></p>
   </form>
 
-  <div class="rounded border-2 border-ok px-4 py-4" tabindex="-1" data-form-success hidden>
+  <div class="rounded-md border-2 border-ok px-4 py-4" tabindex="-1" data-form-success hidden>
     <p class="font-semibold">{success.title}</p>
     <p>{success.text}</p>
   </div>

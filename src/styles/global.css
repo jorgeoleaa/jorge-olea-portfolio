@@ -1,45 +1,38 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens. Each colour holds its light and dark value; `color-scheme` decides which applies.
- * It is light unless the device asks for dark, so a device without a preference gets light.
- * Text tokens meet WCAG AA (4.5:1) on --bg and --surface. --field is only for control borders (3:1).
+ * Design tokens. The site is light only: `only light` also asks browsers with an automatic dark
+ * mode not to darken it. Each colour still holds a dark value, used only inside sections marked
+ * `scheme-dark`, such as the work band: light-dark() resolves where a token is used.
+ * Text tokens meet WCAG AA (4.5:1) on --bg, --surface and --sand. --field is only for control
+ * borders (3:1).
  */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
 
-  --bg: light-dark(#f7f9fb, #0d1420);
-  --surface: light-dark(#ffffff, #152032);
-  --tag: light-dark(#e8edf3, #1f2d44);
-  --line: light-dark(#d5dce5, #2a3950);
-  --field: light-dark(#6b7a90, #7488a3);
-  --text: light-dark(#0f1b2d, #e6ecf3);
-  --muted: light-dark(#4a5a70, #9fb0c4);
-  --accent: light-dark(#b4430b, #ff9a4d);
-  --accent-hover: light-dark(#8f3508, #ffb27a);
-  --on-accent: light-dark(#ffffff, #0d1420);
+  /* The dark values are warm, like the light ones, so the dark band belongs to the same palette. */
+  --bg: light-dark(#f3f2ee, #151411);
+  --surface: light-dark(#ffffff, #262420);
+  --sand: light-dark(#e9e5dd, #1d1b18);
+  --band: #1b1a17;
+  --tag: light-dark(#e9e7e1, #302d28);
+  --line: light-dark(#d9d6cf, #3a3731);
+  --field: light-dark(#8a8a85, #7d7a73);
+  --text: light-dark(#1b1a17, #ecebe6);
+  --muted: light-dark(#55575c, #a9a59c);
+  --accent: light-dark(#2a6548, #7fd1a8);
+  --accent-hover: light-dark(#1f4d37, #a3e2c2);
+  --ink: light-dark(#1b1a17, #ecebe6);
+  --on-ink: light-dark(#f6f5f1, #1b1a17);
   --error: light-dark(#b3261e, #ff8a80);
   --ok: light-dark(#1b6e45, #6fcf97);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-  }
-}
-
-/* Set by the theme selector. Without it, the system preference applies. */
-:root[data-theme='light'] {
-  color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-sand: var(--sand);
+  --color-band: var(--band);
   --color-tag: var(--tag);
   --color-line: var(--line);
   --color-field: var(--field);
@@ -47,7 +40,8 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-on-accent: var(--on-accent);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
   --color-error: var(--error);
   --color-ok: var(--ok);
   --font-sans: var(--font-plex-sans);
@@ -56,7 +50,7 @@
 
 @layer base {
   body {
-    @apply bg-bg font-sans text-[1.0625rem] leading-relaxed text-text antialiased;
+    @apply bg-bg font-sans text-base leading-relaxed text-text antialiased;
   }
 
   h1,
@@ -71,8 +65,18 @@
   }
 }
 
-/* Case studies written in Markdown. */
 @layer components {
+  /* Page width shared by every section. */
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+
+  /* Small monospaced label above a title, as in "// Software engineer". */
+  .eyebrow {
+    @apply font-mono text-xs tracking-wide text-accent;
+  }
+
+  /* Case studies written in Markdown. */
   .prose {
     @apply max-w-2xl;
 

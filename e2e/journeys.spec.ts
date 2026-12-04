@@ -7,34 +7,30 @@ async function openMenu(page: Page) {
 }
 
 test('the language selector leads to the same page', async ({ page }) => {
-  await page.goto('/proyectos/the-golden-book/');
+  await page.goto('/es/proyectos/the-golden-book/');
   await openMenu(page);
   await page.getByRole('link', { name: 'English' }).click();
-  await expect(page).toHaveURL('/en/projects/the-golden-book/');
+  await expect(page).toHaveURL('/projects/the-golden-book/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('the chosen theme survives a page change', async ({ page }) => {
+test('the site stays light even when the device prefers dark', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
-  await openMenu(page);
-  const dark = page.getByRole('radio', { name: 'Oscuro' });
-  await dark.focus();
-  await page.keyboard.press('Space');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.goto('/sobre-mi/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(background).toBe('rgb(243, 242, 238)');
 });
 
 test('the first Tab reaches the skip link', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
-  const skip = page.getByRole('link', { name: 'Saltar al contenido' });
+  const skip = page.getByRole('link', { name: 'Skip to content' });
   await expect(skip).toBeFocused();
   await expect(skip).toBeInViewport();
 });
 
 test('the contact form works with the keyboard in every state', async ({ page }) => {
-  await page.goto('/en/contact/');
+  await page.goto('/contact/');
   const axe = async () => (await new AxeBuilder({ page }).analyze()).violations.map(({ id }) => id);
 
   await page.getByRole('button', { name: 'Send message' }).press('Enter');
@@ -60,7 +56,7 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('the menu and the contact links remain', async ({ page }) => {
-    await page.goto('/contacto/');
+    await page.goto('/es/contacto/');
     await expect(page.getByRole('link', { name: 'Proyectos' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Escribir por LinkedIn' }).first()).toBeVisible();
     await expect(page.getByLabel('Nombre')).toBeHidden();

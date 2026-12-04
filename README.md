@@ -1,6 +1,6 @@
 # jorge-olea-portfolio
 
-Personal website of Jorge Olea. Static site built with Astro and TypeScript, in Spanish (`/`) and English (`/en/`).
+Personal website of Jorge Olea. Static site built with Astro and TypeScript, in English (`/`) and Spanish (`/es/`). It is always light: there is no dark theme.
 
 ## Requirements
 
@@ -25,7 +25,7 @@ CI runs the checks, browser tests, build and Lighthouse on every pull request an
 
 ## Design system
 
-Colour tokens live in `src/styles/global.css`, each with its light and dark value. Base components are in `src/components/ui/`. During development, `/styleguide/components/` shows them together. That page is not part of the production build.
+Colour tokens live in `src/styles/global.css`. Their dark values are only used inside sections marked `scheme-dark`, such as the work band. Base components are in `src/components/ui/`. During development, `/styleguide/components/` shows them together. That page is not part of the production build.
 
 ## Pages
 

@@ -9,11 +9,11 @@ interface Props {
 
 const { variant = 'primary', href, type = 'button', disabled } = Astro.props;
 const variants = {
-  primary: 'border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover',
-  secondary: 'border-field hover:border-text',
+  primary: 'border-ink bg-ink text-on-ink hover:opacity-85',
+  secondary: 'border-ink text-text hover:bg-ink hover:text-on-ink',
 };
 const classes = [
-  'inline-flex min-h-12 cursor-pointer items-center justify-center rounded border px-5 py-2 text-center font-medium disabled:cursor-not-allowed disabled:opacity-60',
+  'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border px-5 py-2 text-center text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-progress aria-disabled:opacity-70',
   variants[variant],
 ];
 ---
