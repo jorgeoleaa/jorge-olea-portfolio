@@ -112,7 +112,7 @@ export const ui: Record<Locale, UiStrings> = {
     hero: {
       headline: 'Ingeniero de software. Backend Java e integraciones, con Angular en el frontend.',
       eyebrow: 'Ingeniero de software · Java y Angular · Galicia',
-      title: 'Construyo software fiable, del backend a la interfaz.',
+      title: 'Hago que sistemas que no se conocen se entiendan, sin perder un dato.',
       summary:
         'Trabajo en IgmWeb (Grupo Hotusa), en el motor de reservas de la cadena: integraciones en Java con proveedores externos, bases de datos relacionales y algo de Angular. A la vez, estudio Ingeniería Informática en la UOC.',
       skillsLabel: 'Tecnologías principales',
@@ -253,7 +253,7 @@ export const ui: Record<Locale, UiStrings> = {
     hero: {
       headline: 'Software engineer. Java backend and integrations, with Angular on the frontend.',
       eyebrow: 'Software engineer · Java & Angular · Galicia, Spain',
-      title: 'I build reliable software, from the backend to the interface.',
+      title: 'I connect systems that were never designed to talk, without losing a record.',
       summary:
         'I work at IgmWeb (Grupo Hotusa) on the hotel booking engine: Java integrations with external providers, relational databases and some Angular. Alongside work, I study Computer Engineering at UOC.',
       skillsLabel: 'Main technologies',
