@@ -122,7 +122,7 @@ export const ui: Record<Locale, UiStrings> = {
     projects: {
       featured: 'Proyectos seleccionados',
       featuredIntro:
-        'Una plataforma con cinco aplicaciones sobre un núcleo Java, la API en Spring Boot que recibe este formulario y una web hecha para una clienta real. En cada uno cuento el problema, cómo lo resolví y las decisiones técnicas.',
+        'Un tutor de lógica para la UOC construido con Claude Code, una plataforma con cinco aplicaciones sobre un núcleo Java, la API en Spring Boot que recibe este formulario y una web hecha para una clienta real. En cada uno cuento el problema, cómo lo resolví y las decisiones técnicas.',
       all: 'Ver todos los proyectos',
       intro:
         'Proyectos que he diseñado y construido de principio a fin. En cada uno explico el problema, la solución, las decisiones técnicas y dónde está el código.',
@@ -263,7 +263,7 @@ export const ui: Record<Locale, UiStrings> = {
     projects: {
       featured: 'Selected work',
       featuredIntro:
-        'A platform with five applications on a Java core, the Spring Boot API behind this contact form and a website built for a real client. Each one covers the problem, how I solved it and the technical decisions.',
+        'A logic tutor for UOC built with Claude Code, a platform with five applications on a Java core, the Spring Boot API behind this contact form and a website built for a real client. Each one covers the problem, how I solved it and the technical decisions.',
       all: 'See all projects',
       intro:
         'Projects I have designed and built end to end. Each one explains the problem, the solution, the technical decisions and where to find the code.',

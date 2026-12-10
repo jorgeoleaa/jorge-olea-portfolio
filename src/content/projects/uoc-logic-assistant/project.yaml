@@ -1,0 +1,15 @@
+status: live
+type: personal
+featured: true
+order: 1
+startDate: 2026-12-10
+stack: [Java 21, Spring Boot, Angular, TypeScript, jqwik, PIT, Playwright, Docker, Claude Code]
+repos:
+  - label: { es: Código, en: Code }
+    url: https://github.com/jorgeoleaa/uoc-logic-assistant
+demoUrl: https://uoc-logic-assistant.pages.dev
+cover:
+  src: ./cover.png
+  alt:
+    es: Página de inicio del asistente, con el lema «Practica lógica paso a paso, con las reglas de los apuntes» y las tarjetas de cada herramienta.
+    en: Home page of the assistant, with the headline “Practise logic step by step, with the rules from the course notes” and a card for each tool.

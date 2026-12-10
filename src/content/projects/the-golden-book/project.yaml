@@ -1,7 +1,7 @@
 status: in-progress
 type: personal
 featured: true
-order: 1
+order: 2
 startDate: 2023-09-01
 stack: [Java, JAX-RS, JDBC, MySQL, Redis, React, TypeScript, React Native]
 repos:

@@ -1,7 +1,7 @@
 status: in-progress
 type: personal
 featured: true
-order: 2
+order: 3
 startDate: 2026-12-01
 stack: [Java 21, Spring Boot, Spring Security, Bucket4j, Caffeine, JUnit, WireMock, PIT, Docker]
 repos:
